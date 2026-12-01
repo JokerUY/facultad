@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materias</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#121826,#e6e9f2);--mute:light-dark(#566079,#9aa3bb);--line:light-dark(#dfe3ee,#262d45);--blue:light-dark(#2346d6,#8ea2ff);--pale:light-dark(#eef1fd,#161c36)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:16px;padding:8px max(3vw,16px);border-bottom:1px solid var(--line);overflow-x:auto}
+header b{font-family:"Inter Tight",sans-serif;font-size:18px;white-space:nowrap}
+nav{display:flex;gap:4px}
+nav a{white-space:nowrap;padding:8px 13px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:500}
+nav a:hover{background:var(--pale);color:var(--ink)}
+nav a[aria-current=page]{background:var(--blue);color:var(--bg)}
+iframe{flex:1;border:0;width:100%}
+</style>
+</head>
+<body>
+<header><b>Materias</b><nav id="nav"></nav></header>
+<iframe id="f" title="Materia"></iframe>
+<script>
+// Para agregar una materia: crear su carpeta con un index.html y sumarla acá.
+const materias=[["p3","Programación 3"]];
+const nav=document.getElementById("nav"),f=document.getElementById("f");
+nav.innerHTML=materias.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join("");
+function show(){const id=(location.hash.slice(1)||materias[0][0]);const m=materias.find(x=>x[0]===id)||materias[0];
+f.src=m[0]+"/index.html";document.title=m[1];
+nav.querySelectorAll("a").forEach(a=>a.dataset.id===m[0]?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));}
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>

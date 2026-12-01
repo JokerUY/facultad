@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Programación 3: guía de examen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: study guide, dense but calm
+   IDEA the FING exam booklet: white paper, blue "recuadros" of the official solutions, red marks of the corrector
+   PICTURE heat matrix chapter × exam with points, the map of what gets asked
+   COLOUR white ground, ink navy, exam blue #2346d6 leading, coral for pitfalls, green for what correctors expect
+   TYPE Inter Tight 700 + Inter, JetBrains Mono for pseudocode
+   LAYOUT title + finding across the top, matrix full width below, sticky tab bar, one reading column per chapter with wide blocks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#121826,#e6e9f2);--mute:light-dark(#566079,#9aa3bb);--line:light-dark(#dfe3ee,#262d45);--blue:light-dark(#2346d6,#8ea2ff);--pale:light-dark(#eef1fd,#161c36);--coral:light-dark(#d93a3f,#ff8a8d);--coralp:light-dark(#fdeeee,#2a1619);--green:light-dark(#137a54,#5fd3a3);--greenp:light-dark(#e8f6ef,#11261e);--code:light-dark(#f6f7fb,#131830)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:21px;margin:40px 0 14px}
+h4{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}
+.top{padding-block:clamp(24px,4vw,48px) 20px}
+.lede{font-size:18px;max-width:62ch;color:var(--mute);margin-top:12px}
+.lede b{color:var(--ink)}
+.matrix{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:14px}
+.mx{display:grid;grid-template-columns:minmax(118px,2.4fr) repeat(21,minmax(26px,1fr)) minmax(64px,1.4fr);gap:2px;min-width:880px;font-size:12px}
+.mx .h{color:var(--mute);text-align:center;font-size:11px;line-height:1.2;padding-bottom:4px}
+.mx .sep{border-left:2px solid var(--ink)}
+.tier{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:8px}
+.tier .card h4 span{font-weight:500;color:var(--mute)}
+.tier .t1{border:2px solid var(--blue)}
+.ex.off{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.mx .r{all:unset;cursor:pointer;font-weight:600;font-size:14px;padding:6px 4px;border-radius:6px}
+.mx .r:hover,.mx .r:focus-visible{background:var(--pale);color:var(--blue)}
+.mx .c{border-radius:3px;display:grid;place-items:center;padding:7px 0;font-variant-numeric:tabular-nums;font-size:11px}
+.mx .t{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;padding:6px 4px;white-space:nowrap}
+.mx .t small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.tabs button{all:unset;cursor:pointer;white-space:nowrap;padding:9px 13px;border-radius:8px;font-weight:500;font-size:15px;color:var(--mute)}
+.tabs button:hover{color:var(--ink);background:var(--pale)}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--bg)}
+.tabs button:focus-visible{outline:2px solid var(--blue)}
+main{padding-block:28px 80px}
+.tab[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.chip{background:var(--pale);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.chip.hot{background:var(--blue);color:var(--bg)}
+.intro{max-width:72ch;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul,.box ul{padding-left:20px;margin:6px 0 0}
+.card li,.box li{margin-bottom:5px}
+.box{background:var(--pale);border:1.5px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:8px;padding:14px 18px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1.5px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.freq{display:flex;gap:3px;padding-top:6px}
+.freq i{width:9px;height:9px;border-radius:2px;background:var(--line)}
+.freq i.on{background:var(--blue)}
+.worked{border-left:3px solid var(--blue);padding:4px 0 4px 18px;margin:0 0 26px}
+.worked .src{font-size:13px;color:var(--mute);font-weight:500}
+.worked .q{color:var(--mute);margin-bottom:10px}
+pre{background:var(--code);border-radius:8px;padding:12px 14px;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:8px 0 12px}
+code{font:14px "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+.pits{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pits li{background:var(--coralp);border-left:3px solid var(--coral);border-radius:0 8px 8px 0;padding:10px 14px}
+.pits b{color:var(--coral)}
+.exp{background:var(--greenp);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0}
+.exp h4{color:var(--green)}
+.ex{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.ex .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ex .lvl{font-size:13px;color:var(--mute);text-align:right;flex:0 1 auto;max-width:45%}
+.ex label{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer;margin-top:8px}
+.ex input{width:18px;height:18px;accent-color:var(--green)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px}
+details[open] summary{margin-bottom:8px}
+details .sol{border-top:1px dashed var(--line);padding-top:10px}
+.prog{font-size:14px;color:var(--mute);margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.flash{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.flash .from{font-size:12px;color:var(--mute)}
+.prio{display:grid;gap:6px;margin-top:8px}
+.prio div{display:grid;grid-template-columns:150px 1fr 84px;gap:10px;align-items:center;font-size:15px}
+.prio .bar{height:12px;border-radius:3px;background:var(--blue)}
+.prio .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.fig{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}
+.fig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.fig svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.prio div{grid-template-columns:110px 1fr 74px}.worked{padding-left:12px}}
+</style>
+
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Programación 3: guía para el examen</h1>
+<p class="lede">Armada a partir de 21 exámenes con solución oficial, de diciembre 2018 a julio 2026. <b>Grafos, programación dinámica y NP-completitud salen en más de la mitad de los exámenes y suman el 62% de los puntos.</b> Lo que hay que priorizar está en la primera pestaña. Tocá un capítulo en la tabla para ir directo.</p>
+<div class="matrix"><div class="mx" id="mx"></div></div>
+<p class="note">Puntos por capítulo en cada examen (sobre 100). La línea vertical separa los 10 exámenes más recientes. Faltan algunos turnos de 2020 a 2022 que no estaban en los archivos. Cuando el ejercicio 1 es de preguntas cortas, sus puntos se repartieron en partes iguales entre las preguntas, así que esas celdas son aproximadas.</p>
+</div></header>
+
+<nav class="band"><div class="wrap tabs" role="tablist" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap">
+
+<!-- ======================= ESTRATEGIA ======================= -->
+<section class="tab" id="estrategia" data-t="Qué priorizar">
+<h2>Qué priorizar si no llegás a todo</h2>
+<div class="chips"><span class="chip hot">21 exámenes analizados</span><span class="chip">3 ejercicios · 100 puntos</span><span class="chip">Backtracking: 0 de 21</span></div>
+<p class="intro">Cada examen tiene 3 ejercicios de capítulos distintos. Tres capítulos salen en más de la mitad de los exámenes y juntos dan el 62% de los puntos: <b>esos tres son obligatorios</b>. El resto se estudia al nivel de lo que efectivamente preguntan, que es bastante acotado.</p>
+<div class="tier">
+<div class="card t1"><h4>1. Obligatorio <span>· 62% de los puntos</span></h4><ul>
+<li><b>Grafos</b> (14 de 21): modelar con BFS, DFS u orden topológico y probar O(n + m). Bipartición o etiquetado salió 4 veces.</li>
+<li><b>Programación dinámica</b> (13 de 21): recurrencia justificada, algoritmo iterativo y reconstrucción. Siempre el mismo formato.</li>
+<li><b>NP-completitud</b> (12 de 21): certificador más reducción, casi siempre desde Vertex Cover, Independent Set, Clique o SAT.</li></ul></div>
+<div class="card"><h4>2. Muy probable <span>· 23%</span></h4><ul>
+<li><b>Flujo</b> (9 de 21): casi siempre es modelar una asignación con cupos como red y acotar el tiempo de FF. Más la prueba de flujo máximo y corte mínimo.</li>
+<li><b>Greedy</b> (8 de 21): exchange argument para un criterio de orden, y propiedades de MST y Dijkstra.</li></ul></div>
+<div class="card"><h4>3. Barato, estudialo acotado <span>· 15%</span></h4><ul>
+<li><b>Emparejamiento estable</b> (7 de 21): es un solo algoritmo. Sabé terminación (n² propuestas), estabilidad y la implementación O(n²): con eso respondés todas las variantes.</li>
+<li><b>Divide y conquistar</b> (5 de 21): escribir la recurrencia y resolverla por inducción.</li>
+<li><b>Notación asintótica</b>: definiciones de O, Ω, Θ. Se usa en todos los ejercicios.</li></ul></div>
+</div>
+
+<h3>Lo que no salió en ninguno de los 21 exámenes</h3>
+<p>Si vas justo de tiempo, esto es lo primero que podés dejar: backtracking y ramificación y acotación, Huffman, clustering, partición de intervalos, par de puntos más cercano, contar inversiones, mochila y suma de subconjuntos como ejercicio, estructura secundaria de ARN y circulaciones con demandas. Las reducciones nunca partieron de camino hamiltoniano, 3-coloreo ni Subset Sum. Ojo: el ejercicio 1 de preguntas cortas puede tocar cualquier tema, pero son 5 a 7 puntos por pregunta.</p>
+
+<h3>Problemas que vuelven</h3>
+<div class="scroll"><table><thead><tr><th>Problema</th><th>Salió en</th></tr></thead><tbody>
+<tr><td>Etiquetar vértices con restricciones "iguales/distintos" por BFS (±1, mariposas)</td><td class="n">dic-22, dic-25</td></tr>
+<tr><td>Bipartito con DFS o BFS</td><td class="n">jul-25, feb-26</td></tr>
+<tr><td>Libro "elige tu aventura" (DAG con grado acotado, O(n))</td><td class="n">dic-18, jul-19</td></tr>
+<tr><td>Tareas con dependencias por orden topológico</td><td class="n">dic-24, jul-26</td></tr>
+<tr><td>Camino más largo en un DAG</td><td class="n">feb-23, jul-26</td></tr>
+<tr><td>Punto de articulación</td><td class="n">feb-21, jul-24</td></tr>
+<tr><td>Gale-Shapley con pref costosa: mostrar que sigue siendo O(n²)</td><td class="n">dic-21, feb-23</td></tr>
+<tr><td>"Ningún m le propone a todas" y certificado de SAT</td><td class="n">dic-25, jul-26</td></tr>
+<tr><td>Asignación con cupos por red de flujo</td><td class="n">jul-21, dic-21, feb-23, feb-24</td></tr>
+<tr><td>Reducción "disfrazada": el problema nuevo es VC, IS o Clique con otro nombre</td><td class="n">feb-20, feb-21, jul-21, dic-22, jul-24</td></tr>
+</tbody></table></div>
+
+<h3>Cómo es el examen</h3>
+<p class="intro">El curso sigue a Kleinberg y Tardos casi capítulo por capítulo. El examen casi nunca pide "aplicar un algoritmo de memoria": pide <b>modelar</b> un problema nuevo con una herramienta conocida, <b>demostrar</b> que es correcto y <b>justificar</b> el tiempo. Ahí es donde se ganan o se pierden los puntos.</p>
+
+<h3>Puntos por capítulo en los 21 exámenes</h3>
+<div class="prio" id="prio"></div>
+<p class="note">Veces que apareció y puntos totales (de 2100). Análisis asintótico tiene pocos puntos propios, pero casi todos los ejercicios largos piden justificar el tiempo.</p>
+
+<h3>El cambio de formato que tenés que aprovechar</h3>
+<div class="grid2">
+<div class="card"><h4>Ejercicio 1 de preguntas cortas</h4><p>En dic-2025, feb-2026 y jul-2026 el ejercicio 1 valió 30 a 40 puntos y fueron 6 preguntas de definición o ejecución. <b>Se repiten casi literal</b>: la de Gale-Shapley ("ningún m le propone a todas") y la del certificado de SAT salieron igual en dic-2025 y jul-2026. Es el bloque de puntos más barato del examen.</p></div>
+<div class="card"><h4>Ejercicios largos de 50 o 60 puntos</h4><p>Dic-2024, feb-2025 y dic-2025 tuvieron ejercicios de 50 o 60 puntos. Un error de modelado ahí te cuesta media nota, así que antes de escribir pseudocódigo verificá el modelo con el ejemplo de la letra.</p></div>
+</div>
+
+<h3>Plantillas de demostración que piden siempre</h3>
+<div class="grid2">
+<div class="card"><h4>Tiempo O(n + m) en grafos</h4><ul>
+<li>Decí la representación: <b>listas de adyacencia</b>.</li>
+<li>Cada nodo se procesa a lo sumo una vez: se marca antes de encolarlo o llamarlo, y <b>ningún paso lo desmarca</b>.</li>
+<li>El recorrido de adyacentes de u cuesta O(grado(u)); la suma de grados es m (dirigido) o 2m (no dirigido).</li>
+<li>Inicializaciones O(n). Suma de una cantidad constante de términos O(n + m) ⇒ O(n + m).</li></ul></div>
+<div class="card"><h4>Corrección "si y solo si"</h4><ul>
+<li>(⇒) Si el algoritmo devuelve una solución, esa solución cumple todas las restricciones.</li>
+<li>(⇐) Si existe solución, el algoritmo no reporta "imposible". Suele hacerse por contrarrecíproco.</li>
+<li>Referenciá líneas concretas del pseudocódigo. Las soluciones oficiales lo hacen siempre y los correctores lo piden explícitamente.</li></ul></div>
+<div class="card"><h4>Exchange argument</h4><ul>
+<li>Definí inversión respecto a la solución greedy A.</li>
+<li>Si O ≠ A, hay una inversión en posiciones <b>consecutivas</b>.</li>
+<li>Intercambiarlas: solo cambian esos dos términos, y el costo no aumenta.</li>
+<li>O' tiene una inversión menos; las inversiones son a lo sumo n(n−1)/2 ⇒ llegás a A sin empeorar.</li></ul></div>
+<div class="card"><h4>Programación dinámica en 4 pasos</h4><ul>
+<li>Definí OPT en palabras, con el <b>rango</b> de sus parámetros.</li>
+<li>Recurrencia con casos base, justificando <b>cada término</b>.</li>
+<li>Algoritmo iterativo que llena la tabla en un orden donde lo que necesitás ya está calculado.</li>
+<li>Reconstrucción: recorré la tabla al revés, de forma consistente con la recurrencia.</li></ul></div>
+<div class="card"><h4>NP-completitud</h4><ul>
+<li>X ∈ NP: certificado, tamaño polinomial, certificador polinomial, y las dos direcciones (SÍ ⇒ existe t que acepta; acepta ⇒ SÍ).</li>
+<li>Z ≤p X con Z NP-completo conocido: transformación polinomial, SÍ ⇒ SÍ, y NO ⇒ NO (por contrarrecíproco).</li>
+<li>Cerrá con transitividad.</li></ul></div>
+<div class="card"><h4>Cómo leer la letra</h4><ul>
+<li>"Reescriba cualquier algoritmo del curso": tenés que escribirlo entero, aunque sea BFS.</li>
+<li>"Puede usar sin reescribir": citá el resultado (por ejemplo "por (7.6)") y seguí.</li>
+<li>"Debe admitir una implementación O(...)": te están pidiendo que nombres estructuras de datos.</li></ul></div>
+</div>
+
+<h3>Banco de preguntas cortas</h3>
+<p>Todas salieron en el ejercicio 1 de los exámenes nuevos. Intentá responder en voz alta antes de abrir.</p>
+<div class="cards" id="flash"></div>
+</section>
+
+<!-- ======================= EMPAREJAMIENTO ======================= -->
+<section class="tab" id="emparejamiento" data-t="Emparejamiento" hidden>
+<h2>Emparejamiento estable (Gale-Shapley)</h2>
+<div class="chips"><span class="chip">7 de 21 exámenes</span><span class="chip">156 de 2100 pts</span><span class="chip">Prioridad 3: barato</span></div>
+<p class="intro">Poco peso, pero cuando aparece suele ser una pregunta corta casi regalada o una variante del algoritmo con demostración de estabilidad caso por caso.</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>Algoritmo</h4><pre>mientras exista m libre que no le propuso a todas
+  w ← primera de pref[m] a la que no le propuso
+  si w libre: (m, w) comprometidos
+  si no, si w prefiere m a su pareja m':
+     m' queda libre; (m, w) comprometidos
+  si no: w rechaza a m</pre></div>
+<div class="card"><h4>Propiedades que se citan</h4><ul>
+<li>Termina en a lo sumo n² iteraciones: cada una es una propuesta nueva.</li>
+<li>Una vez que w recibe una propuesta, nunca vuelve a estar libre y su pareja solo mejora.</li>
+<li>La secuencia de parejas de m solo empeora.</li>
+<li>Resultado perfecto: si m terminara libre, le propuso a todas, y entonces todas están comprometidas. Contradicción.</li>
+<li>Estable: si m prefiere w a su pareja, m le propuso a w antes y w lo rechazó por alguien que prefiere.</li>
+<li>Óptimo para los proponentes; pésimo para las que reciben.</li>
+<li>Implementación O(n²): arreglo next[m], current[w], ranking[w][m] precomputado y lista de m libres.</li></ul></div>
+</div>
+
+<h3>Cómo lo preguntan</h3>
+<div class="scroll"><table><thead><tr><th>Patrón</th><th>Exámenes</th><th>Pts</th></tr></thead><tbody>
+<tr><td>Afirmación "ningún m le propone a todas las w": dar instancia o refutar</td><td class="n">dic-25, jul-26</td><td class="n">~7 c/u</td></tr>
+<tr><td>Variante con listas incompletas (pares no admisibles): adaptar GS y demostrar estabilidad con 4 tipos de inestabilidad</td><td class="n">jul-24</td><td class="n">35</td></tr>
+<tr><td>Variante del algoritmo: demostrar que termina, que es estable o que sigue siendo O(n²)</td><td class="n">feb-21, dic-21, feb-23</td><td class="n">30, 30, 32</td></tr>
+<tr><td>Preferencias con empates: romperlos arbitrariamente y usar GS</td><td class="n">dic-18</td><td class="n">15</td></tr>
+</tbody></table></div>
+
+<h3>Soluciones de examen</h3>
+<div class="worked"><div class="src">Dic-2025 y jul-2026, ejercicio 1(a)</div>
+<p class="q">Con M proponiendo y n ≥ 2, ¿es posible que ningún m le proponga a todas las w?</p>
+<p><b>Sí.</b> m1: (w1, w2), m2: (w2, w1), con cualquier lista para las w. Cada m propone una sola vez a una w distinta y el algoritmo termina.</p></div>
+
+<div class="worked"><div class="src">Jul-2024, ejercicio 1 (35 pts)</div>
+<p class="q">Emparejamiento con preferencias incompletas: b ∉ pref_a significa que b no es admisible para a. Escribir un algoritmo y demostrar que no hay pares mutuamente admisibles con alguna de 4 inestabilidades (ambos libres; a libre y b lo prefiere; b libre y a lo prefiere; se prefieren mutuamente).</p>
+<pre>mientras ∃ a libre que no le propuso a toda su lista
+  b ← primero de pref[a] al que a no le propuso
+  si a ∈ pref[b]:
+     si b libre: emparejar (a, b)
+     si no, si b prefiere a a su pareja a': separar (a', b), emparejar (a, b)
+     si no: b rechaza a a
+  (si a ∉ pref[b], b rechaza implícitamente)</pre>
+<p><b>Termina:</b> cada iteración es una propuesta nueva, hay a lo sumo nm.</p>
+<p><b>P1:</b> cuando b recibe la primera propuesta admisible, queda en pareja. <b>P2:</b> desde ahí b nunca vuelve a estar libre y su pareja solo mejora.</p>
+<p>Tomá (a, b) mutuamente admisibles. Si a termina libre, le propuso a toda su lista, incluido b: por P1 y P2, b está en pareja con alguien que prefiere a a (descarta tipos 1 y 2). Si a termina con b' ≠ b: si b está libre, por P1 nunca recibió propuesta admisible, así que a no llegó a b y prefiere b' (descarta 3). Si b está en pareja y a prefiere b a b', a le propuso a b antes, y por P2 b terminó con alguien mejor (descarta 4).</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>Confundir la afirmación:</b> "cada m propone a lo sumo n veces" no es lo mismo que "algún m propone a todas". Para el ejemplo alcanza con n = 2.</li>
+<li><b>Variante con listas incompletas:</b> el emparejamiento puede no ser perfecto; no lo afirmes. Y chequeá admisibilidad en los dos sentidos.</li>
+<li><b>Demostración de estabilidad sin casos:</b> la solución oficial separa según si a termina libre o en pareja, y dentro según el estado de b. Sin esa estructura queda incompleta.</li>
+</ul>
+
+<h3>Ejercicios de exámenes anteriores (2018–2023)</h3>
+<p>Las variantes viejas siempre piden terminación, estabilidad o tiempo, reusando los argumentos del libro.</p>
+<div class="ex off" data-id="os1"><div class="head"><b>Preferencias con empates</b><span class="lvl">Dic-2018 · 15 pts</span></div><p>Inestabilidad = m y w se prefieren <b>estrictamente</b>. Dar un emparejamiento perfecto estable en O(n²).</p><details><summary>Ver solución oficial</summary><div class="sol"><p>Romper los empates de forma arbitraria y correr GS. Si hubiera m, w que se prefieren estrictamente en las listas originales, también se preferirían en las listas sin empates, y eso sería una inestabilidad del resultado de GS. Contradicción.</p></div></details></div>
+<div class="ex off" data-id="os2"><div class="head"><b>GS con una función pref costosa</b><span class="lvl">Dic-2021 y Feb-2023 · 30–32 pts</span></div><p>pref(w, m, m') decide si w prefiere m a m'. (2021) Cuesta O(n) si m = m₁ y O(1) si no. (2023) Cuesta O(n³) si w es la última de la lista de m y O(1) si no. Mostrar O(n²) en ambos casos.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>(2021) m₁ hace a lo sumo n propuestas ⇒ a lo sumo n llamadas caras: O(n²). Las demás son ≤ n² llamadas O(1). (2023) Si m le propone a su última w*, ya le propuso a todas las demás, que quedaron comprometidas; como m está libre, hay a lo sumo n − 1 m comprometidos, así que w* está libre y nunca se llama a pref. Todas las llamadas son O(1).</p></div></details></div>
+<div class="ex off" data-id="os3"><div class="head"><b>SimilGS: cada m vuelve a empezar desde el principio de su lista</b><span class="lvl">Feb-2021 · 30 pts</span></div><p>Mostrar que termina y que el resultado es estable.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>Medida de avance: Σ_w R(w), donde R(w) es la posición de la pareja de w (n + 1 si está libre). Cada ronda termina emparejando a algún w con alguien estrictamente mejor y no cambia a los demás, así que la suma baja al menos 1; empieza en n(n+1) y está acotada por n ⇒ O(n²) rondas. Estable: toda w que m prefiere a su pareja lo rechazó, y las parejas de w solo mejoran.</p></div></details></div>
+
+<h3>Práctica propia</h3>
+<div class="ex" data-id="gs1"><div class="head"><b>1. Ejecutá Gale-Shapley con M proponiendo</b><span class="lvl">Ejecución</span></div>
+<p>m1: w2 w1 w3 · m2: w1 w2 w3 · m3: w1 w3 w2<br>w1: m1 m3 m2 · w2: m3 m1 m2 · w3: m1 m2 m3<br>Elegí siempre el m libre de menor índice. ¿Es el único emparejamiento estable?</p>
+<details><summary>Ver solución</summary><div class="sol">
+<p>m1→w2 acepta. m2→w1 acepta. m3→w1: w1 prefiere m3 a m2, m2 queda libre. m2→w2: w2 prefiere m1, rechaza. m2→w3 acepta. Resultado: <b>(m1,w2), (m2,w3), (m3,w1)</b>, 5 propuestas.</p>
+<p>No es único. Con W proponiendo: w1→m1 acepta, w2→m3 acepta, w3→m1 rechaza (prefiere w1), w3→m2 acepta: <b>(m1,w1), (m2,w3), (m3,w2)</b>. Es estable: m1 prefiere w2 pero w2 prefiere a m3; m3 prefiere w1 pero w1 prefiere a m1; m2 prefiere w1 y w2, pero las dos tienen a alguien que prefieren.</p></div></details></div>
+
+<div class="ex" data-id="gs2"><div class="head"><b>2. Verdadero o falso</b><span class="lvl">Contraejemplo</span></div>
+<p>"En toda instancia existe un emparejamiento estable en el que algún m queda con la última w de su lista."</p>
+<details><summary>Ver solución</summary><div class="sol">
+<p><b>Falso.</b> m1: (w1, w2), m2: (w2, w1), w1: (m1, m2), w2: (m2, m1). El único estable es (m1,w1), (m2,w2): el otro, (m1,w2), (m2,w1), es inestable porque m1 y w1 se prefieren mutuamente. En el único estable, nadie queda con su última opción.</p></div></details></div>
+
+<div class="ex" data-id="gs3"><div class="head"><b>3. Demostrá</b><span class="lvl">Demostración</span></div>
+<p>En cualquier ejecución de GS, si m está libre en algún momento y ya le había propuesto a w, entonces w está comprometida en ese momento.</p>
+<details><summary>Ver solución</summary><div class="sol">
+<p>Cuando m le propuso a w, o w estaba libre y quedó comprometida con m, o estaba comprometida (y siguió comprometida, con m o con la anterior). El único paso que cambia a w es aceptar una propuesta mejor, donde pasa de una pareja a otra sin quedar libre. Ningún paso libera a una w. Por lo tanto desde la primera propuesta w está comprometida para siempre.</p></div></details></div>
+
+<div class="ex" data-id="gs4"><div class="head"><b>4. Implementación</b><span class="lvl">Tiempo</span></div>
+<p>Justificá que GS admite una implementación O(n²). ¿Qué estructura hace que "w prefiere m a m'" sea O(1)?</p>
+<details><summary>Ver solución</summary><div class="sol">
+<p>Lista enlazada de m libres (tomar uno es O(1)); next[m] con el índice de la próxima w en su lista; current[w] con la pareja actual o nula; y ranking[w][m] = posición de m en la lista de w, precomputado en O(n²). Comparar es ranking[w][m] &lt; ranking[w][m'], O(1). Cada iteración es O(1) y hay a lo sumo n² iteraciones ⇒ O(n²).</p></div></details></div>
+</section>
+
+<!-- ======================= ANÁLISIS ======================= -->
+<section class="tab" id="analisis" data-t="Análisis" hidden>
+<h2>Análisis de algoritmos y notación asintótica</h2>
+<div class="chips"><span class="chip">1 pregunta directa (feb-26)</span><span class="chip hot">Se pide justificar tiempo en casi todos los exámenes</span></div>
+<p class="intro">Casi nunca es un ejercicio propio, pero es la parte (b) o (c) de muchísimos ejercicios: "demuestre que admite una implementación O(n + m)". Es puntaje que se pierde por desprolijidad, no por no saber.</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>Definiciones</h4><ul>
+<li>f = O(g) si ∃ c &gt; 0, n₀ tal que f(n) ≤ c·g(n) para todo n ≥ n₀.</li>
+<li>f = Ω(g) si ∃ c &gt; 0, n₀ tal que f(n) ≥ c·g(n) para todo n ≥ n₀.</li>
+<li>f = Θ(g) si f = O(g) y f = Ω(g).</li>
+<li>Transitividad; suma: h₁, h₂ = O(h) ⇒ h₁ + h₂ = O(h); f + g = Θ(máx(f, g)).</li></ul></div>
+<div class="card"><h4>Jerarquía útil</h4><p>log n ≺ nᵃ (a &gt; 0) ≺ n log n ≺ n² ≺ ... ≺ 2ⁿ ≺ n!. Las bases de logaritmos no importan. log(n!) = Θ(n log n).</p>
+<h4>Grafos</h4><ul><li>Matriz: Θ(n²) de espacio, ¿(u,v) ∈ E? en O(1).</li><li>Listas: Θ(n + m) de espacio, adyacentes de u en O(grado(u)).</li><li>Σ grado = 2m (no dirigido). Conexo ⇒ m ≥ n − 1 ⇒ n = O(m).</li></ul></div>
+<div class="card"><h4>Recurrencias de dividir y conquistar</h4><p>T(n) ≤ q·T(n/2) + cn, T(2) ≤ c:</p><ul><li>q = 1 ⇒ O(n)</li><li>q = 2 ⇒ O(n log n)</li><li>q &gt; 2 ⇒ O(n^log₂q) (q = 3 ⇒ O(n^1.59))</li><li>T(n) ≤ 2T(n/2) + cn² ⇒ O(n²)</li></ul></div>
+<div class="card"><h4>Costos que conviene recordar</h4><ul>
+<li>Ordenar por comparación: Θ(n log n). Si te piden O(n), no podés ordenar.</li>
+<li>Heap: insertar y extraer mínimo O(log n). Dijkstra, Prim y Kruskal: O(m log n).</li>
+<li>Ford-Fulkerson con capacidades enteras: O(mC). Es pseudo-polinomial: para "polinomial en ..." tenés que acotar C.</li>
+<li>Bellman-Ford: O(nm) tiempo, O(n) espacio si guardás una fila.</li></ul></div>
+</div>
+
+<h3>Solución de examen</h3>
+<div class="worked"><div class="src">Feb-2026, ejercicio 1(a)</div>
+<p class="q">f, g no negativas con g = O(f). Demostrar que f + g = Θ(f), pudiendo usar que h₁, h₂ = O(h) ⇒ h₁ + h₂ = O(h).</p>
+<p>f = O(f) con c = 1, n₀ = 0. Con g = O(f) y el enunciado, f + g = O(f). Como g ≥ 0, f + g ≥ 1·f para todo n, así que f + g = Ω(f) con c = 1, n₀ = 0. Por definición, f + g = Θ(f).</p></div>
+
+<div class="worked"><div class="src">Modelo de justificación de tiempo (dic-2023, ejercicio 1(c))</div>
+<p>"DFS(u) se invoca a lo sumo una vez por nodo, porque explorado[u] se pone en true al entrar y ningún paso lo vuelve a false; las invocaciones se hacen solo si explorado es false. Los pasos 9 y 13 son O(1) por invocación ⇒ O(n) en total. El ciclo del paso 10 se ejecuta Σ grado_salida(u) = m veces en total, cada iteración O(1) con listas de adyacencia ⇒ O(m). Los pasos 1 a 5 son O(n). Suma de una cantidad constante de términos O(n + m) ⇒ O(n + m)."</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>No nombrar la representación:</b> "recorrer los adyacentes es O(grado)" solo vale con listas. Con matriz es O(n).</li>
+<li><b>Olvidar la inicialización:</b> el arreglo de marcas y el bucle externo sobre todos los vértices cuestan O(n).</li>
+<li><b>Dar O(n log n) cuando piden O(n):</b> en feb-2025 ordenar F era la idea natural y estaba prohibida por el orden pedido.</li>
+<li><b>Contar 2m vs m:</b> en no dirigido cada arista aparece en dos listas. Da igual asintóticamente, pero decilo.</li>
+<li><b>Ford-Fulkerson "polinomial" sin acotar C:</b> en feb-2024 la clave fue elegir un corte con capacidad ≤ |E|·|C|.</li>
+</ul>
+
+<h3>Práctica</h3>
+<div class="ex" data-id="an1"><div class="head"><b>1. Transitividad</b><span class="lvl">Demostración</span></div>
+<p>Demostrá con la definición que si f = O(g) y g = O(h), entonces f = O(h).</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Existen c₁, n₁ con f ≤ c₁g para n ≥ n₁, y c₂, n₂ con g ≤ c₂h para n ≥ n₂. Para n ≥ máx(n₁, n₂): f ≤ c₁g ≤ c₁c₂h. Tomando c = c₁c₂ y n₀ = máx(n₁, n₂), f = O(h).</p></div></details></div>
+
+<div class="ex" data-id="an2"><div class="head"><b>2. Ordená por crecimiento</b><span class="lvl">Rápido</span></div>
+<p>√n, n log n, 2ⁿ, log² n, n^1.5, n / log n, n!, log(n!), n</p>
+<details><summary>Ver solución</summary><div class="sol"><p>log² n ≺ √n ≺ n / log n ≺ n ≺ n log n = Θ(log(n!)) ≺ n^1.5 ≺ 2ⁿ ≺ n!</p></div></details></div>
+
+<div class="ex" data-id="an3"><div class="head"><b>3. ¿Verdadero o falso?</b><span class="lvl">Rápido</span></div>
+<p>(a) 2ⁿ⁺¹ = O(2ⁿ). (b) 2²ⁿ = O(2ⁿ). (c) máx(f, g) = Θ(f + g) para f, g no negativas.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>(a) V, c = 2. (b) F: 2²ⁿ / 2ⁿ = 2ⁿ no está acotado. (c) V: máx(f,g) ≤ f + g ≤ 2·máx(f,g).</p></div></details></div>
+
+<div class="ex" data-id="an4"><div class="head"><b>4. Matriz contra listas</b><span class="lvl">Tiempo</span></div>
+<p>Un BFS se implementa con matriz de adyacencia. ¿Cuál es su tiempo? ¿Cuándo es igual de bueno que con listas?</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Cada nodo se procesa una vez y recorrer su fila cuesta Θ(n) ⇒ Θ(n²). Es igual de bueno solo si m = Θ(n²) (grafo denso). Con listas es O(n + m).</p></div></details></div>
+</section>
+
+<!-- ======================= GRAFOS ======================= -->
+<section class="tab" id="grafos" data-t="Grafos" hidden>
+<h2>Grafos: BFS, DFS, bipartitos y orden topológico</h2>
+<div class="chips"><span class="chip hot">14 de 21 exámenes</span><span class="chip hot">504 de 2100 pts, el capítulo más pesado</span><span class="chip hot">Prioridad 1</span><span class="chip">Ejercicios de 30 a 60 pts</span></div>
+<p class="intro">El capítulo que más pesa. El patrón dominante es <b>modelar</b> un problema con un grafo y resolverlo con un recorrido adaptado: orden topológico para dependencias, BFS o DFS con colores para bipartición. Siempre con prueba de corrección y de O(n + m).</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>BFS</h4><ul>
+<li>Capas L₀ = {s}, L_{i+1} = vecinos no descubiertos de L_i. L_i son los nodos a distancia i.</li>
+<li>No dirigido: toda arista (x, y) une capas iguales o consecutivas.</li>
+<li>Bipartito ⇔ ninguna arista une dos nodos de la misma capa ⇔ no hay ciclos impares.</li></ul></div>
+<div class="card"><h4>DFS</h4><ul>
+<li>No dirigido: toda arista que no es del árbol une un ancestro con un descendiente.</li>
+<li><b>Dirigido: falso.</b> (u, w) puede unir ramas distintas (dic-2023).</li>
+<li>Todo lo marcado entre el inicio y el fin de DFS(u) es descendiente de u.</li></ul></div>
+<div class="card"><h4>DAG y orden topológico</h4><ul>
+<li>G tiene orden topológico ⇔ G es acíclico.</li>
+<li>Todo DAG tiene un nodo sin aristas entrantes.</li>
+<li>Kahn: contador de entrantes + cola de nodos con 0; O(n + m). Si quedan nodos con contador &gt; 0, hay ciclo.</li>
+<li>DFS: insertar u al inicio al terminar DFS(u) da un orden topológico.</li></ul></div>
+<div class="card"><h4>Conectividad</h4><ul>
+<li>Componentes conexas: un recorrido por componente, O(n + m) total.</li>
+<li>Fuertemente conexo ⇔ desde s llego a todos en G y en G invertido.</li>
+<li>El conjunto alcanzable desde s es independiente del orden de exploración (dic-2025 1b).</li></ul></div>
+</div>
+
+<h3>Cómo lo preguntan</h3>
+<div class="scroll"><table><thead><tr><th>Patrón</th><th>Exámenes</th><th>Pts</th></tr></thead><tbody>
+<tr><td>Tareas con dependencias ⇒ grafo dirigido + orden topológico, con detección de ciclos</td><td class="n">dic-24, jul-26</td><td class="n">50, 35</td></tr>
+<tr><td>Bipartición o 2-coloreo, con etiquetas "iguales/diferentes" o con unicidad</td><td class="n">jul-25, dic-25, feb-26</td><td class="n">30, 60, 5</td></tr>
+<tr><td>Demostrar propiedad de DFS, BFS, alcance o DAG</td><td class="n">dic-23, dic-25, jul-26</td><td class="n">30, ~7, ~7</td></tr>
+<tr><td>Conectividad por fuerza bruta en O(nm) (punto de articulación)</td><td class="n">jul-24</td><td class="n">30</td></tr>
+<tr><td>DFS: punto de articulación con un recorrido, clasificar aristas, conectar componentes</td><td class="n">dic-19, feb-20, feb-21</td><td class="n">35, 30, 35</td></tr>
+<tr><td>DAG: orden topológico en O(n), contar caminos mínimos con BFS, camino hamiltoniano ⇔ orden único</td><td class="n">dic-18, jul-19, dic-21</td><td class="n">35, 40, 40</td></tr>
+<tr><td>Etiquetado ±1 por BFS (el mismo problema que mariposas)</td><td class="n">dic-22</td><td class="n">35</td></tr>
+</tbody></table></div>
+
+<h3>Soluciones de examen</h3>
+<div class="worked"><div class="src">Dic-2024, ejercicio 1 (50 pts)</div>
+<p class="q">n tareas. T1: pares (i, j) donde j empieza después de que termina i. T2: pares {i, j} que deben compartir algún instante. Construir una secuencia de 2n eventos s_i, f_i que respete todo, o decir que no existe. O(n + m).</p>
+<p><b>Modelo:</b> 2n vértices s₁, f₁, ..., s_n, f_n. Aristas: (s_i, f_i) para cada i; (f_i, s_j) por cada (i, j) ∈ T1; (s_i, f_j) y (s_j, f_i) por cada {i, j} ∈ T2. La clave de T2: dos segmentos se solapan ⇔ los dos inicios preceden a los dos finales.</p>
+<p><b>Algoritmo:</b> orden topológico (versión que elimina un nodo con grado de entrada 0). Si en algún momento no hay ninguno, informar "no realizable".</p>
+<p><b>Corrección:</b> si devuelve una secuencia, es un orden topológico y cada arista codifica una restricción ⇒ se cumplen todas. Si la instancia es realizable, la secuencia válida es un orden topológico del grafo ⇒ G es acíclico ⇒ el algoritmo nunca falla.</p>
+<p><b>Tiempo:</b> 2n vértices y n + |T1| + 2|T2| = O(n + m) aristas; construcción y orden topológico O(n + m).</p></div>
+
+<div class="worked"><div class="src">Jul-2026, ejercicio 2 (35 pts)</div>
+<p class="q">Subtareas con duración d_i, listas p_i de posteriores y a_i = cantidad de previas. Calcular el inicio mínimo s_i de cada una o informar incompatibilidad. O(n + m).</p>
+<pre>s_i ← 0 para todo i
+Q ← cola con todo i tal que a_i = 0
+mientras Q no vacía
+  h ← primero de Q
+  para cada i ∈ p_h
+    s_i ← máx(s_i, s_h + d_h)
+    a_i ← a_i − 1
+    si a_i = 0: encolar i
+  desencolar h
+si algún a_i &gt; 0: informar incompatibilidad
+si no: devolver s</pre>
+<p>Es Kahn con una actualización de máximo: cuando h sale de la cola, todas sus previas ya fueron procesadas, así que s_h es definitivo. <b>Tiempo:</b> como a_i nunca crece, cada nodo se encola a lo sumo una vez; el bucle interno hace |p_h| iteraciones ⇒ n + Σ|p_h| = O(n + m).</p></div>
+
+<div class="worked"><div class="src">Jul-2025, ejercicio 1 (30 pts)</div>
+<p class="q">¿Se pueden repartir los vértices en dos conjuntos sin aristas internas? Si se puede, ¿es única la distribución? Basado en DFS, O(n + m).</p>
+<p>Es decidir si G es bipartito. <b>La distribución es única ⇔ G es conexo</b>: con dos componentes (A₁, B₁) y (A₂, B₂) tenés (A₁∪A₂, B₁∪B₂) y (A₁∪B₂, B₁∪A₂).</p>
+<pre>dist[v] ← NoVisitado ∀v ; comps ← 0
+para cada v: si dist[v] = NoVisitado: comps++ ; DFS(v, A)
+reportar posible; única ⇔ comps = 1
+
+DFS(v, c):
+  dist[v] ← c
+  para cada w adyacente a v
+    si dist[w] = NoVisitado: DFS(w, opuesto(c))
+    si no, si dist[w] = dist[v]: reportar imposible; TERMINAR</pre></div>
+
+<div class="worked"><div class="src">Dic-2025, ejercicio 2 (60 pts)</div>
+<p class="q">Mariposas de dos especies, juicios "iguales" o "diferentes" entre pares. ¿Existe una coloración A/B que respete todos? Usar BFSModificado: un vecino por arista "iguales" va a la misma capa L[i], por "diferentes" a L[i+1]; capas pares A, impares B.</p>
+<p><b>(a)</b> Llamar BFSModificado desde cada nodo no descubierto (el grafo puede no ser conexo). <b>Después de colorear todo</b>, recorrer todas las aristas: si alguna no es válida, false; si no, true.</p>
+<p><b>(c)</b> Las aristas de árbol son válidas: sus extremos quedan en la misma capa (iguales) o en capas consecutivas (diferentes), y la línea 15 da mismo color a la misma capa y distinto a consecutivas.</p>
+<p><b>(d)</b> Si retorna false hay una arista (u, v) inválida, que no es de árbol. u y v están en la misma componente ⇒ hay un camino P de aristas de árbol entre ellos, válido. En cualquier coloración válida C, P es válido, así que por (*) C coincide con la del algoritmo en todo P o la invierte en todo P. En ambos casos (u, v) sigue siendo inválida ⇒ <b>ninguna</b> coloración es válida.</p></div>
+
+<div class="worked"><div class="src">Dic-2023, ejercicio 1 (30 pts)</div>
+<p class="q">(a) En DFS dirigido, ¿toda arista que no es del árbol une ancestro y descendiente? (b) Demostrar que insertar u al inicio de S al terminar DFS(u) da un orden topológico si G es acíclico.</p>
+<p><b>(a) Falso:</b> única arista (u, w) y se llama primero DFS(w): dos árboles separados.</p>
+<p><b>(b)</b> Sea (u, w) ∈ E. Al invocar DFS(u): si DFS(w) no se invocó todavía, se invoca antes de que termine DFS(u) y termina antes ⇒ w se inserta antes ⇒ u queda adelante. Si ya se había invocado, tiene que haber terminado: si no, u se marcaría durante DFS(w), sería descendiente de w, y habría un camino w ⇝ u que con (u, w) forma un ciclo. Contradicción.</p></div>
+
+<div class="worked"><div class="src">Jul-2026, ejercicio 1(d)</div>
+<p class="q">Todo DAG tiene un nodo sin aristas entrantes.</p>
+<p>Si todo nodo tuviera una entrante, partiendo de cualquier v₁ elijo v₂ con (v₂, v₁) ∈ E, v₃ con (v₃, v₂), y así. Como hay finitos nodos, alguno se repite: v_h = v_k con h &lt; k, y v_k → v_{k−1} → ... → v_h es un ciclo. Contradicción.</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>Validar aristas antes de colorear todo:</b> si chequeás al terminar cada componente, podés evaluar aristas con extremos sin color (dic-2025).</li>
+<li><b>Mostrar solo que la coloración del algoritmo falla:</b> hay que probar que <b>todas</b> las coloraciones fallan. Para eso se usa el camino de aristas de árbol.</li>
+<li><b>Definición de bipartito incompleta:</b> hace falta A ∪ B = V y A ∩ B = ∅. "No tiene ciclos impares" es una propiedad, no la definición.</li>
+<li><b>Calcular inicios sin orden topológico:</b> recorrer i = 1..n actualizando sucesores falla. Ejemplo: p₂ = {1}, p₃ = {2}, d = (5, 10, 15): da s₁ = 10 en vez de 25.</li>
+<li><b>Suponer el grafo conexo:</b> si la letra no lo dice, el bucle externo sobre todos los vértices es obligatorio.</li>
+<li><b>Aplicar a dirigidos propiedades de no dirigidos</b> (ancestro y descendiente en DFS, capas consecutivas en BFS).</li>
+</ul>
+
+<h3>Ejercicios de exámenes anteriores (2018–2023)</h3>
+<p>Enunciados resumidos y la solución oficial condensada. Fijate que varios son el mismo problema con otra historia.</p>
+<div class="ex off" data-id="og1"><div class="head"><b>Orden de lectura de un libro "elige tu aventura"</b><span class="lvl">Dic-2018 · 35 pts</span></div><p>n capítulos; al final de cada uno hay 2 o 3 opciones; ninguna historia repite capítulo. Dar un orden de lectura donde si x pasa antes que y en alguna historia, x va antes. O(n).</p><details><summary>Ver solución oficial</summary><div class="sol"><p>Grafo dirigido capítulo → siguiente. Como ninguna historia repite capítulo, es un DAG, y "x antes que y en una historia" es "hay camino x ⇝ y", que todo orden topológico respeta. Kahn con indeg y un conjunto S de nodos con indeg 0.</p><p><b>Tiempo:</b> grado de salida ≤ 3 ⇒ m ≤ 3n. Construir listas e indeg: O(n). Como indeg solo decrece y se chequea justo después de decrementar, cada nodo entra a S una vez ⇒ a lo sumo n iteraciones de O(1) cada una (≤ 3 aristas) ⇒ O(n).</p></div></details></div>
+<div class="ex off" data-id="og2"><div class="head"><b>Historias más cortas del mismo libro</b><span class="lvl">Jul-2019 · 40 pts</span></div><p>Calcular el largo mínimo L de una historia y la cantidad N de historias de ese largo, en O(n).</p><details><summary>Ver solución oficial</summary><div class="sol"><p>BFS por capas desde el capítulo 1, con N(1) = 1 y N(w) = Σ N(t) sobre las aristas (t, w) con nivel(w) = nivel(t) + 1. Clave: cuando recorrés (t, w) y w ya fue descubierto <b>en la capa siguiente</b>, igual sumás N(t). Cuando una capa contiene capítulos finales (sin salientes), parás: su nivel da L y N = Σ N(u) sobre esos finales. Tiempo como BFS, con m = O(n).</p></div></details></div>
+<div class="ex off" data-id="og3"><div class="head"><b>Agregar la menor cantidad de aristas para que G sea conexo</b><span class="lvl">Dic-2019 · 35 pts</span></div><p>G no necesariamente conexo. Devolver un conjunto A mínimo de aristas tal que (V, E ∪ A) sea conexo. O(n + m).</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>DFS(1)
+para u = 2..n
+  si no visitado[u]: agregar {u−1, u} a A ; DFS(u)</pre><p>Cuando u no está visitado, todos los vértices menores ya lo están, así que u−1 está en una componente anterior: cada arista agregada une la nueva componente con lo ya conectado. Con c componentes se agregan c − 1 aristas, y no se puede menos porque cada arista reduce la cantidad de componentes en a lo sumo 1. Tiempo: argumento estándar de DFS, O(n + m).</p></div></details></div>
+<div class="ex off" data-id="og4"><div class="head"><b>Clasificar aristas en un DFS dirigido</b><span class="lvl">Feb-2020 · 30 pts</span></div><p>Etiquetar cada arista (u, v) durante el DFS como H (v hijo de u), A (v ancestro de u) u O (otra).</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>DFS(u):
+  visitado[u] ← true
+  para cada (u, v)
+    si no visitado[v]: etiqueta ← H ; DFS(v)
+    si no, si no terminado[v]: etiqueta ← A
+    si no: etiqueta ← O
+  terminado[u] ← true</pre><p>Si v está visitado pero no terminado, DFS(v) está en la pila de llamadas, así que u es descendiente de v.</p></div></details></div>
+<div class="ex off" data-id="og5"><div class="head"><b>¿Es v punto de articulación? Con un solo DFS</b><span class="lvl">Feb-2021 · 35 pts</span></div><p>(a) Si x e y son dos hijos de v en un árbol DFS, ¿puede haber una arista entre el subárbol de x y el de y? (b) Algoritmo O(n + m).</p><details><summary>Ver solución oficial</summary><div class="sol"><p>(a) No: en un grafo no dirigido toda arista une un ancestro con un descendiente en el árbol DFS (3.7 del libro). (b) Hacé DFS desde v guardando padre[]; v es punto de articulación ⇔ tiene al menos 2 hijos en el árbol. Con dos hijos, sus subárboles solo se conectan a través de v. Tiempo: DFS O(n + m) más contar hijos O(n).</p></div></details></div>
+<div class="ex off" data-id="og6"><div class="head"><b>Camino hamiltoniano en un DAG</b><span class="lvl">Dic-2021 · 40 pts</span></div><p>Mostrar que un DAG tiene camino hamiltoniano ⇔ tiene un único orden topológico, y dar un algoritmo.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>(⇒) Un camino hamiltoniano v₁..v_n es orden topológico (una arista hacia atrás cerraría un ciclo) y es el único: en cualquier otro orden hay una inversión, y siguiendo el camino entre esos dos vértices alguna arista va hacia atrás. (⇐) Si el orden O es único, cada par consecutivo (v_i, v_{i+1}) es arista: si no, intercambiarlos daría otro orden topológico. <b>Algoritmo:</b> Kahn, y si en algún paso hay más de un nodo con indeg 0, no hay camino. O(n + m).</p></div></details></div>
+<div class="ex off" data-id="og7"><div class="head"><b>Etiquetar con ±1</b><span class="lvl">Dic-2022 · 35 pts</span></div><p>G conexo, costos de aristas en {1, −1}. Etiquetar cada vértice con ±1 tal que los extremos difieran ⇔ el costo es −1, o informar que no se puede. O(|E|). Probar que un ciclo con producto de costos −1 lo hace imposible.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>BFS desde cualquier v con etiqueta[v] = 1; al descubrir w desde u, etiqueta[w] = etiqueta[u]·c(u,w); si w ya tiene etiqueta distinta de etiqueta[u]·c(u,w), imposible. Cada vértice se encola una vez y cada arista se mira dos veces; como es conexo, |V| = O(|E|). Para un camino, etiqueta[v_h] = etiqueta[v₁]·producto, así que en un ciclo con producto −1 quedaría etiqueta[v₁] = −etiqueta[v₁]. Es el mismo problema que las mariposas de dic-2025.</p></div></details></div>
+
+<h3>Práctica propia</h3>
+<div class="ex" data-id="gr1"><div class="head"><b>1. Encontrar un ciclo</b><span class="lvl">Algoritmo + tiempo</span></div>
+<p>Dado un grafo dirigido, devolvé un ciclo dirigido si existe, o un orden topológico si no. O(n + m).</p>
+<details><summary>Ver solución</summary><div class="sol">
+<p>Corré Kahn. Si termina con todos los nodos, devolvé el orden. Si no, sea R el conjunto de nodos que nunca llegaron a 0: cada v ∈ R tiene al menos una arista entrante desde otro nodo de R (las de nodos procesados ya se descontaron). Elegí v ∈ R y caminá hacia atrás por entrantes dentro de R, marcando; como R es finito, se repite un nodo y el tramo entre las dos apariciones es un ciclo (mismo argumento que la existencia de fuente en un DAG). Para caminar hacia atrás en O(1) por paso, armá las listas de entrantes en O(n + m). Total O(n + m).</p>
+<p>Alternativa: DFS con tres colores (blanco, gris, negro); una arista hacia un nodo gris cierra un ciclo, que se recupera con los padres.</p></div></details></div>
+
+<div class="ex" data-id="gr2"><div class="head"><b>2. ¿La arista está en un ciclo?</b><span class="lvl">Algoritmo</span></div>
+<p>G no dirigido y conexo, e = (u, v) ∈ E. Decidí en O(n + m) si e pertenece a algún ciclo.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>e está en un ciclo ⇔ existe un camino u ⇝ v que no usa e. Hacé BFS desde u ignorando e y fijate si alcanzás v. Un BFS: O(n + m). (⇒) quitar e de un ciclo deja un camino de u a v. (⇐) ese camino más e forma un ciclo.</p></div></details></div>
+
+<div class="ex" data-id="gr3"><div class="head"><b>3. Camino más largo en un DAG</b><span class="lvl">Algoritmo</span></div>
+<p>Dado un DAG con costos en las aristas (pueden ser negativos), calculá el camino de costo máximo desde s a cada nodo en O(n + m).</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Orden topológico v₁..v_n. D[s] = 0, el resto −∞. Recorré en orden; para cada arista (v, w) con D[v] ≠ −∞: D[w] = máx(D[w], D[v] + c(v,w)). Cuando procesás v, todas sus entrantes vienen de nodos anteriores, ya definitivos. Es el mismo argumento que jul-2026 (los s_i son caminos más largos con costo d en los nodos).</p></div></details></div>
+
+<div class="ex" data-id="gr4"><div class="head"><b>4. Verdadero o falso</b><span class="lvl">Contraejemplo</span></div>
+<p>(a) Si en un dirigido un DFS desde s visita todos los nodos, G es fuertemente conexo. (b) Un grafo no dirigido con todos sus ciclos de largo par es bipartito.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>(a) Falso: V = {s, a}, E = {(s, a)}. De a no se llega a s. (b) Verdadero: es la caracterización (sin ciclos impares ⇔ bipartito). Si te lo piden demostrar: en cada componente hacé BFS; si una arista uniera dos nodos de la misma capa L_j, con los caminos al ancestro común se forma un ciclo de largo 2(j − i) + 1, impar.</p></div></details></div>
+
+<div class="ex" data-id="gr5"><div class="head"><b>5. Variante de dic-2024</b><span class="lvl">Modelado</span></div>
+<p>Igual que dic-2024 pero con un tercer conjunto T3 de pares {i, j} que <b>no</b> pueden solaparse en ningún instante (en cualquier orden). ¿Sigue sirviendo el orden topológico?</p>
+<details><summary>Ver solución</summary><div class="sol"><p>No directamente. "No solaparse" es f_i antes de s_j <b>o</b> f_j antes de s_i: una disyunción, y un grafo de precedencias solo expresa conjunciones. Habría que elegir una orientación por par, y con muchos pares eso es una búsqueda exponencial. Saber reconocer cuándo la restricción no es una arista también suma en un examen.</p></div></details></div>
+</section>
+
+<!-- ======================= GREEDY ======================= -->
+<section class="tab" id="greedy" data-t="Greedy" hidden>
+<h2>Algoritmos greedy: planificación, Dijkstra y MST</h2>
+<div class="chips"><span class="chip hot">8 de 21 exámenes</span><span class="chip">261 de 2100 pts</span><span class="chip">Prioridad 2</span><span class="chip">Exchange argument en 2 ejercicios largos</span></div>
+<p class="intro">Dos frentes: <b>planificación con exchange argument</b> (proponer el criterio de orden y demostrarlo) y <b>árboles de cubrimiento mínimo</b> (propiedades de corte y ciclo, reducciones y ejecuciones).</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>Planificación</h4><ul>
+<li>Intervalos: elegir el de menor tiempo de fin. Prueba "greedy stays ahead".</li>
+<li>Partición de intervalos: cantidad de recursos = profundidad.</li>
+<li>Minimizar tardanza máxima: ordenar por deadline. l_i = máx(f_i − d_i, 0), L = máx l_i.</li>
+<li>Suma ponderada de esperas (feb-2025): ordenar por c_i / d_i decreciente.</li></ul></div>
+<div class="card"><h4>Dijkstra</h4><ul>
+<li>Costos no negativos.</li>
+<li>En cada paso, entre las aristas (u, v) con u ∈ S, v ∉ S, agrega el v que minimiza d(u) + c(u,v).</li>
+<li>O(m log n) con heap. Con costos negativos falla.</li></ul></div>
+<div class="card"><h4>MST</h4><ul>
+<li><b>Corte:</b> la arista más barata que cruza un corte está en todo MST (costos distintos).</li>
+<li><b>Ciclo:</b> la arista más cara de un ciclo no está en ningún MST.</li>
+<li>Kruskal (ordenar + union-find), Prim (heap), Reverse-Delete. Todos O(m log n).</li>
+<li>Sumar una constante a todos los costos no cambia el MST: todos los árboles tienen n − 1 aristas.</li></ul></div>
+<div class="card"><h4>Clustering</h4><p>Para k clusters de espaciamiento máximo: Kruskal detenido al quedar k componentes (equivale a borrar las k − 1 aristas más caras del MST).</p></div>
+</div>
+
+<h3>Cómo lo preguntan</h3>
+<div class="scroll"><table><thead><tr><th>Patrón</th><th>Exámenes</th><th>Pts</th></tr></thead><tbody>
+<tr><td>Proponer criterio de orden y demostrarlo por exchange argument</td><td class="n">jul-23, feb-25</td><td class="n">35, 50</td></tr>
+<tr><td>Demostrar un greedy dado: stays ahead (pilas de monedas) o intercambio (conjunto independiente en un bosque)</td><td class="n">jul-19, dic-19</td><td class="n">30, 30</td></tr>
+<tr><td>Demostrar el paso clave de Dijkstra y por qué falla con negativos</td><td class="n">jul-19</td><td class="n">30</td></tr>
+<tr><td>Variante de MST: reducción (máximo) o propiedad (cuello de botella)</td><td class="n">feb-24, feb-26</td><td class="n">32, 35</td></tr>
+<tr><td>Preguntas cortas: ejecutar Prim, propiedad de Dijkstra, definir tardanza</td><td class="n">dic-25, feb-26, jul-26</td><td class="n">~5 a 7</td></tr>
+</tbody></table></div>
+
+<h3>Soluciones de examen</h3>
+<div class="worked"><div class="src">Feb-2025, ejercicio 1 (50 pts)</div>
+<p class="q">n sesiones con duración d_i y c_i participantes, sin huecos. Minimizar Σ c_i · (suma de duraciones previas).</p>
+<p><b>Criterio:</b> ordenar por c_i / d_i <b>decreciente</b> (o d_i / c_i creciente). Caso A: 10/40 = 0.25 &lt; 20/60 = 0.33 ⇒ primero la 2. Caso B: 0.25 &gt; 20/100 = 0.2 ⇒ primero la 1.</p>
+<p><b>Exchange:</b> si O ≠ A hay posiciones consecutivas h, h+1 invertidas. En O' (intercambiadas) las demás sesiones empiezan igual. o_h empieza d_{o_{h+1}} más tarde: +d_{o_{h+1}} · c_{o_h}. o_{h+1} empieza d_{o_h} antes: −d_{o_h} · c_{o_{h+1}}. Inversión ⇒ c_{o_h}/d_{o_h} ≤ c_{o_{h+1}}/d_{o_{h+1}} ⇒ el cambio es ≤ 0. O' tiene una inversión menos; son a lo sumo n(n−1)/2 ⇒ A es óptima.</p>
+<div class="box"><b>Ojo con los empates:</b> si definís inversión con desigualdad estricta, una O sin inversiones puede ser distinta de A (bloques con igual c/d). Tenés que agregar que intercambiar dentro de esos bloques no cambia el costo.</div></div>
+
+<div class="worked"><div class="src">Jul-2023, ejercicio 1 (35 pts)</div>
+<p class="q">Pacientes con cirugía c_i (una a la vez) y postoperatorio p_i (en paralelo). Minimizar el instante en que termina el último postoperatorio.</p>
+<p><b>Criterio:</b> postoperatorio <b>decreciente</b>. Con t_{o_i} = Σ_{j≤i} c_{o_j} + p_{o_i} y T = máx t. Al intercambiar o_i, o_{i+1} invertidos (p_{o_i} &lt; p_{o_{i+1}}), el resto no cambia; t_{o_{i+1}}(O') ≤ t_{o_{i+1}}(O) y t_{o_i}(O') = prefijo + c_{o_i} + c_{o_{i+1}} + p_{o_i} ≤ t_{o_{i+1}}(O) porque p_{o_i} ≤ p_{o_{i+1}}. Entonces T(O') ≤ T(O).</p></div>
+
+<div class="worked"><div class="src">Feb-2024, ejercicio 1 (32 pts)</div>
+<p class="q">Conectar n proveedores con una red conexa sin ciclos de largo total <b>máximo</b>. O(n² log n).</p>
+<p>Árbol de cubrimiento de costo máximo. Tomá M &gt; máx d_ij, costos c_ij = M − d_ij, y calculá un MST (Prim o Kruskal: m = n(n−1)/2 ⇒ O(n² log n)). <b>Corrección:</b> todo árbol tiene n − 1 aristas, así que Σ_T d = (n−1)M − Σ_T c ≥ (n−1)M − Σ_{T'} c = Σ_{T'} d para cualquier árbol T'.</p></div>
+
+<div class="worked"><div class="src">Feb-2026, ejercicio 2 (35 pts)</div>
+<p class="q">Costos distintos. (a) Todo MST es árbol de cuello de botella mínimo (ACBM). (b) El recíproco es falso.</p>
+<p><b>(a)</b> Sea T MST con arista más cara e. Si existiera T' con todas sus aristas de costo &lt; c_e, e ∉ T'; agregando e a T' se forma un ciclo cuya arista más cara es e. Por la propiedad de ciclo, e no está en ningún MST. Contradicción.</p>
+<p><b>(b)</b> Aristas (a,b) 4, (b,c) 1, (b,d) 2, (c,d) 3. Todos los árboles contienen (a,b), que es el cuello de botella de cada uno ⇒ todos son ACBM; pero solo {(a,b),(b,c),(b,d)}, de costo 7, es MST.</p></div>
+
+<div class="worked"><div class="src">Dic-2025, ejercicio 1(c)</div>
+<div class="fig"><svg viewBox="0 0 420 180" role="img" aria-label="Grafo con s, x, y, t">
+<g stroke="var(--mute)" stroke-width="2"><line x1="70" y1="140" x2="140" y2="40"/><line x1="70" y1="140" x2="350" y2="140"/><line x1="140" y1="40" x2="280" y2="40"/><line x1="140" y1="40" x2="350" y2="140"/><line x1="280" y1="40" x2="350" y2="140"/></g>
+<g stroke="var(--blue)" stroke-width="5" opacity=".55"><line x1="70" y1="140" x2="140" y2="40"/><line x1="140" y1="40" x2="280" y2="40"/><line x1="280" y1="40" x2="350" y2="140"/></g>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><circle cx="70" cy="140" r="16"/><circle cx="140" cy="40" r="16"/><circle cx="280" cy="40" r="16"/><circle cx="350" cy="140" r="16"/></g>
+<g text-anchor="middle"><text x="70" y="145">s</text><text x="140" y="45">x</text><text x="280" y="45">y</text><text x="350" y="145">t</text><text x="92" y="85">2</text><text x="210" y="30">3</text><text x="210" y="160">4</text><text x="236" y="100">5</text><text x="330" y="85">1</text></g></svg></div>
+<p>Prim desde s: (s,x) 2, luego (x,y) 3 (frente a (s,t) 4 y (x,t) 5), luego (y,t) 1. Costo 6. Escribí en cada paso qué aristas eran candidatas: eso es lo que se corrige.</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>Criterios "razonables" que fallan</b> (todos de la solución de feb-2025): minimizar (C − c_j)·d_j; maximizar (D − d_j)·c_j; maximizar c_j·mín d_i. Antes de demostrar, probá tu criterio con 3 elementos.</li>
+<li><b>Intercambiar posiciones no consecutivas:</b> cambian los inicios de todo lo que está en el medio y la cuenta se complica. Usá siempre consecutivas.</li>
+<li><b>No cerrar el argumento:</b> falta decir que la cantidad de inversiones baja y es finita, y concluir que ninguna O es mejor que A.</li>
+<li><b>Ciclo al revés en ACBM:</b> agregar la arista cuello de botella de T' a T no sirve: puede no formar ciclo, y aunque lo forme e no tiene por qué estar en él.</li>
+<li><b>Dijkstra:</b> la propiedad no es "el vecino más cercano de u" sino el mínimo de d(u) + c(u,v) sobre <b>todo</b> el corte S, V∖S.</li>
+</ul>
+
+<h3>Ejercicios de exámenes anteriores (2018–2023)</h3>
+<p>Antes de 2023 el greedy aparecía como "demostrá que este algoritmo es correcto". Es la otra cara del exchange argument.</p>
+<div class="ex off" data-id="ogr1"><div class="head"><b>El paso clave de Dijkstra</b><span class="lvl">Jul-2019 · 30 pts</span></div><p>S contiene s, cada u ∈ S tiene un camino P_u de largo d(u). Sea (u, v) la arista que cruza de S a V∖S y minimiza d(u) + ℓ(u,v). (a) Probar d(v) = d(u) + ℓ(u,v). (b) ¿Vale con largos negativos?</p><details><summary>Ver solución oficial</summary><div class="sol"><p>(a) Todo camino P' de s a v sale de S por alguna arista (u_i, u_{i+1}). Entonces ℓ(P') ≥ ℓ(P'(s, u_i)) + ℓ(u_i, u_{i+1}) ≥ d(u_i) + ℓ(u_i, u_{i+1}) ≥ d(u) + ℓ(u,v): la primera porque el tramo final no es negativo, la segunda por definición de d, la tercera por la elección de (u, v). Y P_u + (u, v) alcanza ese valor.</p><p>(b) No, la primera desigualdad falla. S = {s}, s→v 1, s→y 2, y→v −2: elige v con 1 pero s→y→v vale 0.</p></div></details></div>
+<div class="ex off" data-id="ogr2"><div class="head"><b>Igualar tres pilas de monedas</b><span class="lvl">Jul-2019 · 30 pts</span></div><p>Solo se puede sacar la moneda del tope. Maximizar el valor total con las tres pilas de igual valor. (a) Si Valor(p₁) &lt; Valor(p₂) &lt; Valor(p₃), ¿se puede lograr V &gt; 3·Valor(p₁)? (b) Greedy y prueba.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>(a) No: solo se puede bajar valores, así que la pila menor acota V ≤ 3·Valor(p₁). (b) Mientras no sean iguales, sacar el tope de la pila de mayor valor. <b>Stays ahead:</b> sea V̄ el óptimo; invariante 3·Valor(p_i) ≥ V̄ para las tres pilas. Si la pila elegida p_i no es igual a alguna p_k, entonces 3·Valor(p_i) &gt; 3·Valor(p_k) ≥ V̄, así que su tope no está en ninguna solución óptima y sacarlo mantiene el invariante. Al terminar las tres son iguales y valen ≥ V̄.</p></div></details></div>
+<div class="ex off" data-id="ogr3"><div class="head"><b>Conjunto independiente máximo en un bosque</b><span class="lvl">Dic-2019 · 30 pts</span></div><p>Greedy: mientras haya una hoja v con vecino u, eliminar u. Lo que queda es S. Probar que es máximo usando: si S' es óptimo y u es el primer vértice de S'∖S eliminado, con v la hoja elegida junto a u, entonces S'' = S' − {u} + {v} es independiente.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>|S''| = |S'| porque v ∉ S' (es vecino de u ∈ S'). v ∈ S: al eliminar u, v queda con grado 0 y nunca más se elimina. Entonces |S'' ∖ S| &lt; |S' ∖ S|. Repitiendo, llegás a un óptimo contenido en S, y como S es independiente, ese óptimo es S. Es un exchange argument sobre conjuntos en vez de órdenes.</p></div></details></div>
+
+<h3>Práctica propia</h3>
+<div class="ex" data-id="gd1"><div class="head"><b>1. Suma de tiempos de finalización</b><span class="lvl">Criterio + exchange</span></div>
+<p>n tareas con duración t_i en un recurso. Minimizar Σ F_i, donde F_i es el instante en que termina i. Dá el criterio y demostralo.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Duración <b>creciente</b> (SPT). Intercambiar consecutivas a, b (a antes, t_a &gt; t_b): las demás no cambian; antes F_a + F_b = 2P + 2t_a + t_b, después 2P + 2t_b + t_a; diferencia t_b − t_a &lt; 0. Es el caso c_i = 1 de feb-2025.</p></div></details></div>
+
+<div class="ex" data-id="gd2"><div class="head"><b>2. Dijkstra con negativos</b><span class="lvl">Contraejemplo</span></div>
+<p>Mostrá un grafo dirigido con una arista negativa (sin ciclos negativos) donde Dijkstra da una distancia incorrecta.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>s→a 2, s→b 3, b→a −2. Dijkstra agrega a con d = 2 y no lo revisa más; el camino s→b→a cuesta 1.</p></div></details></div>
+
+<div class="ex" data-id="gd3"><div class="head"><b>3. La arista más barata</b><span class="lvl">Demostración</span></div>
+<p>Costos distintos. Demostrá que la arista de menor costo de G está en todo MST.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Sea e = (u, v) la más barata. Tomá S = {u}. e cruza el corte (S, V∖S) y es la más barata de todo el grafo, en particular del corte. Por la propiedad de corte, está en todo MST.</p></div></details></div>
+
+<div class="ex" data-id="gd4"><div class="head"><b>4. Sumar una constante</b><span class="lvl">Verdadero o falso</span></div>
+<p>Si sumás 5 al costo de cada arista: (a) el MST no cambia; (b) el camino más corto s ⇝ t no cambia.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>(a) V: todo árbol de cubrimiento sube 5(n−1), el orden entre árboles se mantiene. (b) F: s→t directo 10 contra s→a→t con 3 + 3 = 6. Después: 15 contra 16, cambia el óptimo. Comparalo con jul-2023 3(b): sumar 1 a las capacidades tampoco preserva el corte mínimo, porque los cortes tienen distinta cantidad de aristas.</p></div></details></div>
+
+<div class="ex" data-id="gd5"><div class="head"><b>5. Tardanza máxima</b><span class="lvl">Ejecución</span></div>
+<p>Tareas (t_i, d_i): (3, 6), (2, 4), (1, 9), (4, 9). Aplicá el greedy y calculá L.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Por deadline: (2,4) en [0,2]; (3,6) en [2,5]; (1,9) en [5,6]; (4,9) en [6,10]. Tardanzas 0, 0, 0, 1 ⇒ L = 1. Los empates en deadline se pueden ordenar de cualquier forma.</p></div></details></div>
+</section>
+
+<!-- ======================= DyC ======================= -->
+<section class="tab" id="dyc" data-t="Divide y conquistar" hidden>
+<h2>Dividir y conquistar</h2>
+<div class="chips"><span class="chip">5 de 21 exámenes</span><span class="chip">156 de 2100 pts</span><span class="chip">Prioridad 3</span><span class="chip">Cuando sale, vale 30 a 50 pts</span></div>
+<p class="intro">Aparece poco, pero el ejercicio de feb-2025 valió la mitad del examen. Lo que se evalúa: un algoritmo recursivo bien formado y una recurrencia con <b>cada término justificado</b>.</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>Esqueleto</h4><ul>
+<li>Caso base que se alcanza siempre.</li>
+<li>División en subinstancias del mismo problema, más chicas.</li>
+<li>Llamadas recursivas cuyas precondiciones se cumplen.</li>
+<li>Combinación.</li></ul></div>
+<div class="card"><h4>Recurrencias</h4><p>T(n) ≤ q·T(n/2) + cn:</p><ul><li>q = 1: O(n). La serie cn + cn/2 + ... ≤ 2cn.</li><li>q = 2: O(n log n). log n niveles de cn.</li><li>q &gt; 2: O(n^log₂q).</li></ul><p>T(n) ≤ T(n/2) + c ⇒ O(log n).</p></div>
+<div class="card"><h4>Clásicos del libro</h4><ul>
+<li>Mergesort: 2T(n/2) + cn.</li>
+<li>Contar inversiones: Merge-and-Count, O(n log n).</li>
+<li>Par de puntos más cercano: O(n log n), banda de ancho 2δ, cada punto se compara con 15 vecinos.</li>
+<li>Multiplicación de enteros: 3 productos de n/2 bits ⇒ O(n^1.59).</li></ul></div>
+</div>
+
+<h3>Cómo lo preguntan</h3>
+<div class="scroll"><table><thead><tr><th>Patrón</th><th>Exámenes</th><th>Pts</th></tr></thead><tbody>
+<tr><td>Diseñar D&amp;C con una primitiva dada (separar) en O(n) + recurrencia justificada</td><td class="n">feb-25</td><td class="n">50</td></tr>
+<tr><td>Escribir T(n) para q subproblemas de n/2 y dar el resultado para q = 1, 2</td><td class="n">jul-26</td><td class="n">~7</td></tr>
+<tr><td>Algoritmo D&amp;C + recurrencia resuelta por inducción (min-max, árbol, Karatsuba)</td><td class="n">feb-19, feb-22, dic-22</td><td class="n">35, 35, 30</td></tr>
+</tbody></table></div>
+
+<h3>Solución de examen</h3>
+<div class="worked"><div class="src">Feb-2025, ejercicio 2 (50 pts)</div>
+<p class="q">O ordenado con n − 1 elementos (n potencia de 2); F conjunto con todos menos uno. Encontrar el faltante en O(n). Se tiene separar(A, s) en Θ(|A|).</p>
+<pre>DC-faltante(O, F, n)
+  si n = 2: devolver O[1]
+  m ← n/2                          // O[m] es la mediana
+  (F&lt;, F&gt;) ← separar(F, O[m])
+  si |F&lt;| = |F&gt;|: devolver O[m]
+  si |F&lt;| &lt; |F&gt;|: devolver DC-faltante(O[1..m−1], F&lt;, n/2)
+  si no:          devolver DC-faltante(O[m+1..n−1], F&gt;, n/2)</pre>
+<p><b>Recurrencia:</b> T(2) ≤ O(1); T(n) ≤ T(n/2) + O(n). Caso base: una comparación y un acceso. Caso general: separar sobre n − 2 elementos más copiar un segmento de n/2 − 1 ⇒ O(n); <b>una</b> sola llamada recursiva, sobre n/2 − 1 elementos, que es una instancia de tamaño n/2. Por (5.5) del libro, T(n) = O(n).</p>
+<p><b>Por qué funciona:</b> F&lt; ⊆ O[1..m−1], F&gt; ⊆ O[m+1..n−1], ambos de m − 1 elementos. Si falta O[m], |F&lt;| = |F&gt;| = m − 1. Si falta a la izquierda, |F&lt;| = m − 2 &lt; |F&gt;|.</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>Ordenar F:</b> Θ(n log n), rompe el O(n).</li>
+<li><b>Indexar F:</b> es un conjunto, no un arreglo.</li>
+<li><b>Pasar m en vez de O[m] a separar:</b> el separador es un elemento del dominio, no un índice.</li>
+<li><b>Sumar elementos</b> (Σ O − Σ F): la suma no está definida en el dominio genérico.</li>
+<li><b>Recurrencia sin explicar:</b> se pide la condición inicial y por qué hay una sola llamada de tamaño n/2.</li>
+</ul>
+
+<h3>Ejercicios de exámenes anteriores (2018–2023)</h3>
+<p>Los tres ejercicios viejos piden el algoritmo y resolver la recurrencia por inducción.</p>
+<div class="ex off" data-id="od1"><div class="head"><b>Mínimo y máximo con 3n/2 − 2 comparaciones</b><span class="lvl">Feb-2019 · 35 pts</span></div><p>n potencia de 2. Dar un D&amp;C con C(2) = 1, C(n) = 2C(n/2) + 2, y probar C(n) = 3n/2 − 2.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>Caso base: una comparación entre A[1] y A[2]. General: min-max de cada mitad, luego comparar los dos mínimos y los dos máximos (2 comparaciones). Inducción en n = 2^i: C(2) = 1 = 3·2/2 − 2; C(n) = 2(3n/4 − 2) + 2 = 3n/2 − 2.</p></div></details></div>
+<div class="ex off" data-id="od2"><div class="head"><b>Conjunto independiente de peso máximo en un árbol binario</b><span class="lvl">Feb-2022 · 35 pts</span></div><p>p(T): peso máximo de un conjunto sin padre e hijo; q(T): lo mismo sin incluir la raíz. Algoritmo D&amp;C y O(n) para árboles perfectos.</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>hoja: (p, q) = (w(v), 0)
+q(T) = p(T_I) + p(T_D)
+p(T) = máx( w(v) + q(T_I) + q(T_D), q(T) )</pre><p>f(n) ≤ 2f((n−1)/2) + c. Por inducción f(n) ≤ cn: 2c(n−1)/2 + c = cn.</p></div></details></div>
+<div class="ex off" data-id="od3"><div class="head"><b>Karatsuba</b><span class="lvl">Dic-2022 · 30 pts</span></div><p>Multiplicar enteros de n bits en O(n^log₂3) con 3 llamadas recursivas, y resolver la recurrencia.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>x = x₁2^{n/2} + x₀, y = y₁2^{n/2} + y₀. Calcular x₁y₁, x₀y₀ y (x₁+x₀)(y₁+y₀); el término del medio es el tercero menos los otros dos. T(n) ≤ 3T(n/2) + cn. Por inducción con T(n) ≤ k·n^log₂3 − dn, eligiendo d ≥ 2c y k ≥ c_b + d. <b>Ojo:</b> con solo T(n) ≤ k·n^log₂3 la inducción no cierra, porque sobra el término cn.</p></div></details></div>
+
+<h3>Práctica propia</h3>
+<div class="ex" data-id="dc1"><div class="head"><b>1. Resolver recurrencias</b><span class="lvl">Rápido</span></div>
+<p>(a) T(n) ≤ 3T(n/2) + cn. (b) T(n) ≤ 2T(n/2) + cn². (c) T(n) ≤ T(n/2) + c. (d) T(n) ≤ 4T(n/2) + cn.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>(a) O(n^log₂3) ≈ O(n^1.59). (b) O(n²): el nivel j cuesta cn²/2^j, serie geométrica. (c) O(log n). (d) O(n²).</p></div></details></div>
+
+<div class="ex" data-id="dc2"><div class="head"><b>2. Punto fijo</b><span class="lvl">Algoritmo</span></div>
+<p>A[1..n] ordenado de enteros distintos. Decidí si existe i con A[i] = i en O(log n), con recurrencia.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Como son enteros distintos y crecientes, A[i+1] ≥ A[i] + 1, así que B[i] = A[i] − i es no decreciente. Mirá m = medio: si A[m] = m, listo; si A[m] &gt; m, para todo j ≥ m vale A[j] − j ≥ A[m] − m &gt; 0, buscá a la izquierda; si no, a la derecha. T(n) ≤ T(n/2) + c ⇒ O(log n).</p></div></details></div>
+
+<div class="ex" data-id="dc3"><div class="head"><b>3. Elemento mayoritario</b><span class="lvl">Algoritmo + recurrencia</span></div>
+<p>Decidí si un arreglo tiene un elemento que aparece más de n/2 veces, solo con comparaciones de igualdad, en O(n log n).</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Si x es mayoritario en A, es mayoritario en al menos una mitad (si no, aparecería ≤ n/4 + n/4 veces). Recursivamente obtené el candidato de cada mitad (o ninguno) y contá cada candidato en A en O(n). Caso base n = 1. T(n) ≤ 2T(n/2) + cn ⇒ O(n log n).</p></div></details></div>
+
+<div class="ex" data-id="dc4"><div class="head"><b>4. Contar inversiones</b><span class="lvl">Teoría</span></div>
+<p>Explicá por qué Merge-and-Count cuenta bien las inversiones entre las dos mitades y escribí su recurrencia.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Con A y B ordenadas, al mezclar: cuando sale b ∈ B antes que lo que queda de A, b forma inversión con todos los elementos restantes de A (son mayores y estaban antes). Sumás |A restante| en O(1). Mezclar es O(n) ⇒ T(n) ≤ 2T(n/2) + cn ⇒ O(n log n).</p></div></details></div>
+</section>
+
+<!-- ======================= PD ======================= -->
+<section class="tab" id="pd" data-t="Prog. dinámica" hidden>
+<h2>Programación dinámica</h2>
+<div class="chips"><span class="chip hot">13 de 21 exámenes</span><span class="chip hot">451 de 2100 pts</span><span class="chip hot">Prioridad 1</span><span class="chip">Formato casi fijo: recurrencia, iterativo, reconstrucción</span></div>
+<p class="intro">El formato es casi siempre el mismo: (a) recurrencia justificada, (b) algoritmo iterativo, (c) reconstruir la solución. La dificultad está en elegir bien qué significa OPT. Mirá el patrón de la decisión: <b>binaria</b> (tomo o no tomo, como intervalos ponderados) o <b>multiway</b> (dónde empieza el último segmento, como mínimos cuadrados segmentados).</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>Intervalos ponderados (binaria)</h4><p>Ordenados por fin; p(j) = último compatible.</p><pre>OPT(0) = 0
+OPT(j) = máx(v_j + OPT(p(j)), OPT(j−1))</pre></div>
+<div class="card"><h4>Mínimos cuadrados segmentados (multiway)</h4><pre>OPT(0) = 0
+OPT(j) = mín_{1≤i≤j} (e(i,j) + C + OPT(i−1))</pre><p>O(n²) con e precalculado. Molde de palíndromos y prefijos.</p></div>
+<div class="card"><h4>Mochila y suma de subconjuntos</h4><pre>OPT(i,w) = OPT(i−1,w)           si w_i &gt; w
+OPT(i,w) = máx(OPT(i−1,w),
+               v_i + OPT(i−1,w−w_i))</pre><p>O(nW): pseudo-polinomial.</p></div>
+<div class="card"><h4>Alineamiento de secuencias</h4><pre>OPT(i,j) = mín(α(x_i,y_j) + OPT(i−1,j−1),
+               δ + OPT(i−1,j),
+               δ + OPT(i,j−1))</pre><p>OPT(i,0) = iδ, OPT(0,j) = jδ.</p></div>
+<div class="card"><h4>Bellman-Ford</h4><pre>OPT(0,v) = 0 si v = t, ∞ si no
+OPT(i,v) = mín(OPT(i−1,v),
+              mín_{(v,w)} c(v,w) + OPT(i−1,w))</pre><p>i hasta n − 1 (un camino más largo repite nodos). O(nm). Ciclo negativo ⇔ OPT(n,v) ≠ OPT(n−1,v) para algún v.</p></div>
+<div class="card"><h4>Cómo elegir OPT</h4><ul>
+<li>Pensá la última decisión: qué pasa con el elemento j, o dónde empieza lo último.</li>
+<li>Si la decisión bloquea k elementos siguientes, saltá a OPT(i+k) (pastas).</li>
+<li>Si la sugerencia dice "que terminan en x_j", la respuesta final es un máx sobre j (LIS).</li></ul></div>
+</div>
+
+<h3>Cómo lo preguntan</h3>
+<div class="scroll"><table><thead><tr><th>Patrón</th><th>Exámenes</th><th>Pts</th></tr></thead><tbody>
+<tr><td>Multiway sobre cadenas: dónde empieza el último segmento (prefijos, palíndromos)</td><td class="n">feb-24, feb-26</td><td class="n">33, 35</td></tr>
+<tr><td>Subsecuencia que "termina en j" (LIS)</td><td class="n">dic-23</td><td class="n">35</td></tr>
+<tr><td>Binaria con bloqueo de días (variante de intervalos ponderados)</td><td class="n">dic-24</td><td class="n">50</td></tr>
+<tr><td>Bellman-Ford: variante modelada o tabla OPT(i, v)</td><td class="n">jul-23, feb-26</td><td class="n">35, 5</td></tr>
+<tr><td>Ejecutar intervalos ponderados y dar la solución</td><td class="n">jul-26</td><td class="n">~7</td></tr>
+<tr><td>Tabla 2D sobre dos secuencias (edición, ejecución paralela de programas)</td><td class="n">dic-18, feb-19</td><td class="n">35, 40</td></tr>
+<tr><td>Estado extra en el parámetro: OPT(i, X) (neumáticos), grilla (perforación)</td><td class="n">dic-19, feb-22</td><td class="n">35, 35</td></tr>
+<tr><td>Booleana o de saltos (dinosaurio), intervalos (cadena de matrices), DAG (camino más largo)</td><td class="n">feb-20, jul-21, feb-23</td><td class="n">35, 35, 36</td></tr>
+</tbody></table></div>
+
+<div class="exp"><h4>Lo que el corrector espera (texto de la solución de dic-2024)</h4>
+Definir OPT y explicar qué significa su valor y el <b>rango</b> del parámetro. Obtener OPT(i) de subinstancias estrictamente contenidas. Incluir los casos base. Recorrer la tabla de modo que lo necesario ya esté calculado. En la reconstrucción, recorrer en sentido opuesto y decidir de forma consistente con la recurrencia.</div>
+
+<h3>Soluciones de examen</h3>
+<div class="worked"><div class="src">Dic-2024, ejercicio 2 (50 pts)</div>
+<p class="q">n días; cada día ravioles (r_i unidades a g_r) o sorrentinos (s_i a g_s). Después de sorrentinos, los dos días siguientes no pueden ser sorrentinos. Maximizar ganancia.</p>
+<pre>OPT(i) = máxima ganancia de los días i..n
+OPT(n+1) = OPT(n+2) = OPT(n+3) = 0 ; r_{n+1} = r_{n+2} = 0
+OPT(i) = máx( s_i·g_s + (r_{i+1} + r_{i+2})·g_r + OPT(i+3),
+              r_i·g_r + OPT(i+1) )
+
+para i = n hasta 1: calcular OPT(i)        // de atrás hacia adelante
+devolver OPT(1)
+
+Reconstrucción: i ← 1
+mientras i ≤ n
+  si OPT(i) = r_i·g_r + OPT(i+1): P[i] ← R ; i ← i+1
+  si no: P[i] ← S ; P[i+1] ← R ; P[i+2] ← R ; i ← i+3</pre>
+<p>Si hago sorrentinos el día i, los dos siguientes conviene hacer ravioles (es lo único permitido y la ganancia es no negativa), y desde i+3 quedo libre.</p></div>
+
+<div class="worked"><div class="src">Feb-2026, ejercicio 3 (35 pts)</div>
+<p class="q">Segmentación de A en la mínima cantidad de palíndromos, dado esP(i, j). Devolver los inicios de los segmentos en O(n²).</p>
+<pre>OPT(0) = 0
+OPT(j) = 1 + mín { OPT(i−1) : 1 ≤ i ≤ j, esP(i,j) }
+
+S ← vacía ; j ← n
+mientras j &gt; 0
+  i ← algún i con esP(i,j) y OPT(j) = 1 + OPT(i−1)
+  agregar i al inicio de S ; j ← i − 1
+devolver S</pre>
+<p>El último segmento termina en j y empieza en algún i con A_ij palíndromo. i = 1 tiene que estar en el rango (A entero puede ser palíndromo) y j también (segmentos de largo 1).</p>
+<div class="box">Greedy falla: en dqdqdmmmmdq el palíndromo inicial más largo da {dqdqd, mmmm, d, q} (4), pero el óptimo es {dqd, qdmmmmdq} (2).</div></div>
+
+<div class="worked"><div class="src">Dic-2023, ejercicio 2 (35 pts)</div>
+<p class="q">Subsecuencia creciente (estricta) más larga.</p>
+<pre>OPT(j) = largo máximo de una creciente que termina en x_j
+OPT(j) = 1 + máx { OPT(i) : i &lt; j, x_i &lt; x_j }   (1 si no hay ninguno)
+respuesta = máx_j OPT(j)                           // O(n²)
+
+Reconstrucción: j ← argmáx OPT ; P ← (x_j)
+para i = j−1 hasta 1
+  si x_i &lt; x_j y OPT(i) + 1 = OPT(j): agregar x_i al inicio ; j ← i</pre></div>
+
+<div class="worked"><div class="src">Feb-2024, ejercicio 2 (33 pts)</div>
+<p class="q">Construir Y de largo n concatenando prefijos de S que coincida con X en la máxima cantidad de posiciones.</p>
+<pre>c(i,j) = |{k : i &lt; k ≤ j, x_k = s_{k−i}}|   // coincidencias si el último prefijo cubre i+1..j
+OPT(0) = 0
+OPT(j) = máx_{0≤i&lt;j} (OPT(i) + c(i,j))</pre><p>Es mínimos cuadrados segmentados con máx en lugar de mín.</p></div>
+
+<div class="worked"><div class="src">Jul-2023, ejercicio 2 (35 pts)</div>
+<p class="q">Routers: tiempo de u a v = TP(u) + TT(u,v). OPT(i, v) = tiempo mínimo de s a v con a lo sumo i saltos.</p>
+<pre>OPT(0,v) = 0 si v = s, +∞ si no
+OPT(i,v) = mín( OPT(i−1,v), mín_{(u,v)∈E} OPT(i−1,u) + TP(u) + TT(u,v) )   1 ≤ i ≤ n−1</pre>
+<p>Es Bellman-Ford "hacia adelante" (desde s en lugar de hacia t): se recorren las aristas <b>entrantes</b> de v. O(nm): n − 1 filas, cada una recorre las 2m aristas una vez. Camino: desde t, bajar filas; cuando OPT[i,v] ≠ OPT[i−1,v], el predecesor es el argmin.</p></div>
+
+<div class="worked"><div class="src">Feb-2026, ejercicio 1(d): tabla de Bellman-Ford</div>
+<div class="fig"><svg viewBox="0 0 420 220" role="img" aria-label="Grafo s, x, y, t con aristas dirigidas">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<g stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar)"><line x1="90" y1="172" x2="90" y2="66"/><line x1="314" y1="48" x2="108" y2="48"/><line x1="103" y1="61" x2="318" y2="173"/><line x1="330" y1="66" x2="330" y2="166"/><line x1="312" y1="184" x2="110" y2="184"/></g>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><circle cx="90" cy="48" r="17"/><circle cx="330" cy="48" r="17"/><circle cx="90" cy="184" r="17"/><circle cx="330" cy="184" r="17"/></g>
+<g text-anchor="middle"><text x="90" y="53">x</text><text x="330" y="53">y</text><text x="90" y="189">s</text><text x="330" y="189">t</text><text x="210" y="38">−2</text><text x="72" y="120">5</text><text x="225" y="112">3</text><text x="348" y="120">4</text><text x="210" y="206">−5</text></g></svg></div>
+<div class="scroll"><table><thead><tr><th>i</th><th>s</th><th>x</th><th>y</th><th>t</th></tr></thead><tbody>
+<tr><td class="n">0</td><td class="n">∞</td><td class="n">∞</td><td class="n">∞</td><td class="n">0</td></tr>
+<tr><td class="n">1</td><td class="n">∞</td><td class="n">3</td><td class="n">4</td><td class="n">0</td></tr>
+<tr><td class="n">2</td><td class="n">8</td><td class="n">3</td><td class="n">1</td><td class="n">0</td></tr>
+<tr><td class="n">3</td><td class="n">8</td><td class="n">3</td><td class="n">1</td><td class="n">0</td></tr>
+</tbody></table></div>
+<p>Distancia de cada v hasta t. La arista t→s (−5) no importa: sale de t. y mejora a 1 por y→x→t (−2 + 3). Se para en n − 1 = 3.</p></div>
+
+<div class="worked"><div class="src">Jul-2026, ejercicio 1(c): intervalos ponderados</div>
+<p class="q">([1,3],4), ([2,6],7), ([5,8],5), ([4,10],6), ([7,11],2), ([9,12],2), ya ordenados por fin.</p>
+<p>p = (0, 0, 1, 1, 2, 3). OPT[0..6] = 0, 4, 7, 9, 10, 10, 11. Solución: ([1,3],4), ([5,8],5), ([9,12],2), valor 11. Mostrá p(j): es lo que hace verificable cada paso.</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>No decir qué significa OPT ni su rango.</b> Es el primer ítem de la pauta.</li>
+<li><b>Rango mal puesto en multiway:</b> excluir i = 1 o i = j en palíndromos deja casos afuera.</li>
+<li><b>Recurrencia greedy disfrazada:</b> OPT(j) = 1 + OPT(menor i palíndromo − 1) no es PD, es greedy, y falla.</li>
+<li><b>Orden de llenado incorrecto:</b> si OPT(i) depende de OPT(i+3), el bucle va de n hacia 1.</li>
+<li><b>Reconstrucción que no sigue la recurrencia:</b> la condición del if tiene que ser exactamente uno de los términos del máx o mín.</li>
+<li><b>Bellman-Ford:</b> olvidar el término OPT(i−1, v), o iterar más allá de n − 1.</li>
+</ul>
+
+<h3>Ejercicios de exámenes anteriores (2018–2023)</h3>
+<p>Los enunciados de PD de 2018 a 2023, con la recurrencia oficial. Practicá escribir la recurrencia antes de abrir.</p>
+<div class="ex off" data-id="op1"><div class="head"><b>Dos programas en paralelo</b><span class="lvl">Dic-2018 · 35 pts</span></div><p>X = (x₁..x_n), Y = (y₁..y_m). En cada ciclo, si las próximas instrucciones de X e Y son iguales se ejecutan juntas; si no, se ejecuta una de las dos. Mínima cantidad de ciclos. OPT(i, j) = ciclos para las primeras i de X y j de Y.</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>OPT(0, j) = j ; OPT(i, 0) = i
+OPT(i, j) = 1 + OPT(i−1, j−1)                  si x_i = y_j
+OPT(i, j) = 1 + mín(OPT(i−1, j), OPT(i, j−1))   si no</pre><p>La última instrucción ejecutada es x_i sola, y_j sola, o las dos juntas (solo si son iguales). Si son iguales, siempre conviene juntarlas (posponer la otra al último ciclo no empeora). Dos for anidados, O(nm).</p></div></details></div>
+<div class="ex off" data-id="op2"><div class="head"><b>Distancia de edición</b><span class="lvl">Feb-2019 · 40 pts</span></div><p>Mínimo de inserciones, borrados y sustituciones para transformar x en y. (b) En un alineamiento óptimo, ¿pueden quedar sin emparejar las dos últimas posiciones?</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>OPT(0, j) = j ; OPT(i, 0) = i
+OPT(i, j) = mín( OPT(i−1, j−1) + α_ij ,   α_ij = 0 si x_i = y_j, 1 si no
+                 OPT(i−1, j) + 1 ,          borrar x_i
+                 OPT(i, j−1) + 1 )          insertar y_j</pre><p>(b) No: un borrado más una inserción se reemplazan por una sustitución. Si ambas están emparejadas, es entre sí (si no, hay un cruce). Es alineamiento de secuencias con δ = 1.</p></div></details></div>
+<div class="ex off" data-id="op3"><div class="head"><b>Neumáticos en una carrera</b><span class="lvl">Dic-2019 · 35 pts</span></div><p>n vueltas, t(i, X) tiempo de la vuelta i con neumático X ∈ {A, B}; cambiar antes de una vuelta cuesta P. Minimizar el tiempo total y dar qué neumático usar en cada vuelta.</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>OPT(1, X) = t(1, X)
+OPT(i, X) = t(i, X) + mín( OPT(i−1, X), OPT(i−1, X̄) + P )
+respuesta = mín( OPT(n, A), OPT(n, B) )</pre><p>Reconstrucción de n hacia 2: SOL[i] = X; si OPT(i−1, X̄) + P &lt; OPT(i−1, X), pasar a X̄. El truco es agregar al parámetro el último estado (con qué neumático terminaste).</p></div></details></div>
+<div class="ex off" data-id="op4"><div class="head"><b>Dinosaurio que avanza 1 o salta 4</b><span class="lvl">Feb-2020 · 35 pts</span></div><p>n baldosas libres u ocupadas. Desde i se puede ir a i+1 o saltar a i+4. ¿Se puede atravesar sin caer en un obstáculo? Dar la secuencia.</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>M(i) = true                                   n &lt; i ≤ n+4
+M(i) = libre(i) ∧ ( M(i+1) ∨ M(i+4) )          1 ≤ i ≤ n</pre><p>Se llena de n a 1. Reconstrucción desde i = 1: si M(i+4), saltar; si no, avanzar. Fijate que el caso base cubre saltar más allá de n.</p></div></details></div>
+<div class="ex off" data-id="op5"><div class="head"><b>Cadena de multiplicación de matrices</b><span class="lvl">Jul-2021 · 35 pts</span></div><p>A_i de d_{i−1} × d_i. Mínima cantidad de multiplicaciones escalares para A₁ × ... × A_n.</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>OPT(i, i) = 0
+OPT(i, j) = mín_{i ≤ k &lt; j} ( OPT(i, k) + OPT(k+1, j) + d_{i−1}·d_k·d_j )
+
+para ℓ = 1..n−1          // largo del intervalo
+  para i = 1..n−ℓ: j = i+ℓ ; calcular OPT(i, j)</pre><p>Es PD sobre intervalos: hay que llenar por largo creciente, no por filas. O(n³).</p></div></details></div>
+<div class="ex off" data-id="op6"><div class="head"><b>Perforación en una grilla</b><span class="lvl">Feb-2022 · 35 pts</span></div><p>Grilla k × n con valores v_ij. Se empieza en la fila 1 en cualquier columna y en cada paso se baja en diagonal izquierda, vertical o diagonal derecha. Maximizar la suma.</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>OPT(k, j) = v_kj
+OPT(i, j) = v_ij + máx( OPT(i+1, j−1), OPT(i+1, j), OPT(i+1, j+1) )
+con v_{i,0} = v_{i,n+1} = −∞ ; filas de k−1 a 1</pre><p>Empezar en argmáx_j OPT(1, j) y bajar eligiendo la opción que da la igualdad.</p></div></details></div>
+<div class="ex off" data-id="op7"><div class="head"><b>Camino más largo en un DAG</b><span class="lvl">Feb-2023 · 36 pts</span></div><p>Vértices 1..n ya en orden topológico. Calcular un camino más largo en O(n + m).</p><details><summary>Ver solución oficial</summary><div class="sol"><pre>para v = n..1
+  L[v] ← 0
+  para cada (v, w): si 1 + L[w] &gt; L[v]: L[v] ← 1 + L[w] ; sig[v] ← w
+respuesta: máx L[v] ; reconstruir siguiendo sig desde el v del máximo</pre><p>Cuando procesás v, todos los w con (v, w) ∈ E son mayores y ya están calculados. Cada arista se mira una vez.</p></div></details></div>
+
+<h3>Práctica propia</h3>
+<div class="ex" data-id="pd1"><div class="head"><b>1. Casas no adyacentes</b><span class="lvl">Recurrencia + reconstrucción</span></div>
+<p>Valores v₁..v_n en una fila; elegir un subconjunto sin dos consecutivos de suma máxima. Resolvé para (2, 7, 9, 3, 1).</p>
+<details><summary>Ver solución</summary><div class="sol"><pre>OPT(0) = 0 ; OPT(1) = v_1
+OPT(j) = máx(v_j + OPT(j−2), OPT(j−1))</pre><p>OPT = 0, 2, 7, 11, 11, 12. Reconstrucción desde j = 5: 12 = 1 + OPT(3) ⇒ tomo 5; j = 3: 11 = 9 + OPT(1) ⇒ tomo 3; j = 1: tomo 1. Solución {1, 3, 5} = 2 + 9 + 1 = 12.</p></div></details></div>
+
+<div class="ex" data-id="pd2"><div class="head"><b>2. Mochila 0/1</b><span class="lvl">Tabla</span></div>
+<p>Pesos (2, 3, 4), valores (3, 4, 5), W = 5. Llená OPT(i, w) y reconstruí.</p>
+<details><summary>Ver solución</summary><div class="sol"><div class="scroll"><table><thead><tr><th>i \ w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td></tr></tbody></table></div>
+<p>OPT(3,5) = 7 = OPT(2,5) ⇒ no tomo 3. OPT(2,5) = 7 ≠ OPT(1,5) ⇒ tomo 2, voy a w = 2. OPT(1,2) = 3 ⇒ tomo 1. Solución {1, 2}.</p></div></details></div>
+
+<div class="ex" data-id="pd3"><div class="head"><b>3. Corte de varilla</b><span class="lvl">Multiway</span></div>
+<p>Una varilla de largo n se corta en piezas enteras; una pieza de largo i vale p_i. Maximizar. Resolvé con p = (1, 5, 8, 9), n = 4.</p>
+<details><summary>Ver solución</summary><div class="sol"><pre>OPT(0) = 0
+OPT(j) = máx_{1≤i≤j} (p_i + OPT(j−i))</pre><p>OPT(1) = 1, OPT(2) = 5, OPT(3) = 8, OPT(4) = máx(1+8, 5+5, 8+1, 9+0) = 10: dos piezas de 2. O(n²). Mismo molde que palíndromos: elegís el largo de la última pieza.</p></div></details></div>
+
+<div class="ex" data-id="pd4"><div class="head"><b>4. Bellman-Ford con negativos</b><span class="lvl">Tabla</span></div>
+<p>Aristas: s→a 1, s→b 5, a→b −2, a→t 4, b→t 1. Tabla OPT(i, v) hacia t.</p>
+<details><summary>Ver solución</summary><div class="sol"><div class="scroll"><table><thead><tr><th>i</th><th>s</th><th>a</th><th>b</th><th>t</th></tr></thead><tbody>
+<tr><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>0</td></tr>
+<tr><td>1</td><td>∞</td><td>4</td><td>1</td><td>0</td></tr>
+<tr><td>2</td><td>5</td><td>−1</td><td>1</td><td>0</td></tr>
+<tr><td>3</td><td>0</td><td>−1</td><td>1</td><td>0</td></tr></tbody></table></div><p>s llega a 0 recién en la fila 3, con el camino s→a→b→t de 3 aristas.</p></div></details></div>
+
+<div class="ex" data-id="pd5"><div class="head"><b>5. Variante de pastas</b><span class="lvl">Diseño</span></div>
+<p>Mismos datos que dic-2024, pero cambia la restricción: en lugar de la regla de los sorrentinos, no se puede hacer el mismo producto más de 2 días seguidos. Definí OPT y la recurrencia.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>La decisión depende de lo que se hizo antes, así que agregá estado. OPT(i, p, k) = ganancia máxima de los días i..n si el día i−1 se hizo p y lleva k ∈ {1, 2} días seguidos. Con g(i, p) la ganancia de hacer p el día i:</p><pre>OPT(n+1, p, k) = 0
+OPT(i, p, k) = máx( g(i, otro(p)) + OPT(i+1, otro(p), 1),
+                    g(i, p) + OPT(i+1, p, 2)   solo si k = 1 )</pre><p>Respuesta: máx sobre p de g(1, p) + OPT(2, p, 1). Son 4n estados, O(n). Agregar estado es el recurso cuando la decisión depende del pasado inmediato.</p></div></details></div>
+</section>
+
+<!-- ======================= FLUJO ======================= -->
+<section class="tab" id="flujo" data-t="Flujo" hidden>
+<h2>Flujo en redes</h2>
+<div class="chips"><span class="chip hot">9 de 21 exámenes</span><span class="chip">218 de 2100 pts</span><span class="chip">Prioridad 2</span><span class="chip">Demostración de flujo máximo y corte mínimo: 30 pts en jul-25</span></div>
+<p class="intro">Tres tipos de pregunta: ejecutar Ford-Fulkerson a mano, demostrar los teoremas del libro (sí, te pueden pedir la prueba entera) y modelar una asignación como red de flujo con tiempo polinomial.</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>Definiciones</h4><ul>
+<li><b>Flujo s-t:</b> f: E → ℝ≥0 con capacidad 0 ≤ f(e) ≤ c_e y conservación Σ entrante = Σ saliente en todo v ≠ s, t.</li>
+<li>ν(f) = f_out(s). Corte (A, B): s ∈ A, t ∈ B; c(A,B) = Σ capacidades de aristas de A a B.</li>
+<li><b>Residual:</b> por e = (u,v), hacia adelante con c_e − f(e) si &gt; 0, hacia atrás (v,u) con f(e) si &gt; 0.</li></ul></div>
+<div class="card"><h4>Resultados que se citan</h4><ul>
+<li>(7.6) ν(f) = f_out(A) − f_in(A) para todo corte.</li>
+<li>(7.8) ν(f) ≤ c(A, B).</li>
+<li>Max-flow min-cut: ν máximo = c mínimo.</li>
+<li>Integralidad: capacidades enteras ⇒ existe flujo máximo entero, y FF lo encuentra.</li>
+<li>FF: O(mC), C = capacidad de algún corte (por ejemplo, la de ({s}, V − {s})).</li></ul></div>
+<div class="card"><h4>Aplicaciones</h4><ul>
+<li>Matching bipartito: s→X cap 1, X→Y cap 1, Y→t cap 1. O(mn).</li>
+<li>Caminos disjuntos en aristas: capacidades 1, cantidad = flujo máximo.</li>
+<li>Asignaciones con cupos: capacidad = cupo.</li>
+<li>Nodos intermedios para restricciones de "a lo sumo uno por grupo" (feb-2024).</li></ul></div>
+<div class="card"><h4>Encontrar el corte mínimo</h4><p>Al terminar FF, A* = nodos alcanzables desde s en G_f. Las aristas que salen de A* están saturadas y las que entran tienen flujo 0. Se obtiene en O(m).</p></div>
+</div>
+
+<h3>Cómo lo preguntan</h3>
+<div class="scroll"><table><thead><tr><th>Patrón</th><th>Exámenes</th><th>Pts</th></tr></thead><tbody>
+<tr><td>Modelar asignación con cupos y restricciones como red, probar tiempo polinomial</td><td class="n">jul-21, dic-21, feb-23, feb-24</td><td class="n">30 a 35</td></tr>
+<tr><td>Obtener el corte mínimo desde G_f en O(m); definir grafo residual</td><td class="n">dic-18, dic-21</td><td class="n">15, parte</td></tr>
+<tr><td>Demostrar la proposición de flujo máximo y corte mínimo</td><td class="n">jul-25</td><td class="n">30</td></tr>
+<tr><td>Ejecutar FF dibujando G y G_f + V/F sobre cortes mínimos</td><td class="n">jul-23</td><td class="n">30</td></tr>
+<tr><td>Definición de flujo; cota O(mC) explicando cada símbolo</td><td class="n">dic-25, feb-26</td><td class="n">~6, 5</td></tr>
+</tbody></table></div>
+
+<h3>Soluciones de examen</h3>
+<div class="worked"><div class="src">Jul-2025, ejercicio 2 (30 pts)</div>
+<p class="q">Si no hay camino s-t en G_f, existe un corte (A*, B*) con ν(f) = c(A*, B*); en consecuencia f es máximo y el corte es mínimo.</p>
+<p><b>Corte:</b> A* = {v : hay camino s ⇝ v en G_f}, B* = V − A*. s ∈ A*; t ∉ A* por hipótesis.</p>
+<p><b>Salientes saturadas:</b> si e = (u, v) con u ∈ A*, v ∈ B* y f(e) &lt; c_e, e sería arista hacia adelante en G_f y v sería alcanzable. Contradicción.</p>
+<p><b>Entrantes vacías:</b> si e' = (u', v') con u' ∈ B*, v' ∈ A* y f(e') &gt; 0, habría arista hacia atrás (v', u') en G_f y u' sería alcanzable. Contradicción.</p>
+<p>Por (7.6): ν(f) = f_out(A*) − f_in(A*) = Σ c_e − 0 = c(A*, B*). Por (7.8), ningún flujo supera c(A*, B*) y ningún corte es menor que ν(f).</p></div>
+
+<div class="worked"><div class="src">Jul-2023, ejercicio 3 (30 pts)</div>
+<div class="fig"><svg viewBox="0 0 420 200" role="img" aria-label="Red s, a, b, t">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<g stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar2)"><line x1="74" y1="92" x2="192" y2="38"/><line x1="74" y1="108" x2="192" y2="162"/><line x1="228" y1="38" x2="346" y2="92"/><line x1="228" y1="162" x2="346" y2="108"/><line x1="210" y1="48" x2="210" y2="150"/></g>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><circle cx="60" cy="100" r="17"/><circle cx="210" cy="30" r="17"/><circle cx="210" cy="170" r="17"/><circle cx="360" cy="100" r="17"/></g>
+<g text-anchor="middle"><text x="60" y="105">s</text><text x="210" y="35">a</text><text x="210" y="175">b</text><text x="360" y="105">t</text><text x="120" y="54">2</text><text x="120" y="156">4</text><text x="300" y="54">1</text><text x="300" y="156">5</text><text x="224" y="104">3</text></g></svg></div>
+<p><b>(a)</b> Caminos: s→b→t con 4; s→a→t con 1; s→a→b→t con 1 (en el residual b→t tiene 1). Flujo máximo 6. Corte mínimo: {s} con 2 + 4 = 6. Dibujá G y G_f en cada paso: es lo que pide la letra.</p>
+<p><b>(b) Falso</b> que sumar 1 a cada capacidad preserva el corte mínimo. Con s→a 3, s→b 4, a→t 1, a→b 1, b→t 5: ({s,a}, {b,t}) vale 1 + 1 + 4 = 6 y es mínimo; con +1 vale 2 + 2 + 5 = 9, pero ({s,a,b}, {t}) vale 2 + 6 = 8.</p></div>
+
+<div class="worked"><div class="src">Feb-2024, ejercicio 3 (35 pts)</div>
+<p class="q">Estudiantes e (pide C_e, a lo sumo p_e cursos), cursos c (cupo q_c), partición S en grupos superpuestos (a lo sumo uno por grupo). Maximizar asignaciones, en tiempo polinomial en |E| y |C|.</p>
+<pre>Nodos: s, t, cada estudiante e, cada curso c, y w = (e, S) para e ∈ E, S ∈ S
+s → e         capacidad p_e
+e → (e, S)    capacidad 1   si S ∩ C_e ≠ ∅        ← "a lo sumo uno por grupo"
+(e, S_c) → c  capacidad 1   para cada c ∈ C_e
+c → t         capacidad q_c
+Flujo máximo con FF; A_e = cursos c con flujo en ((e, S_c), c)</pre>
+<p><b>Tiempo:</b> |V| ≤ 2 + |E| + |E||C| + |C|. El corte A = {s} ∪ E tiene capacidad ≤ |E|·|S| ≤ |E|·|C| (solo aristas e→w de capacidad 1). Las iteraciones de FF están acotadas por esa capacidad, cada una cuesta O(|aristas|) ⇒ polinomial.</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>Olvidar las aristas hacia atrás</b> en el residual, o no actualizar el cuello de botella.</li>
+<li><b>Decir "FF es polinomial":</b> es O(mC). Para polinomial tenés que exhibir un corte con capacidad polinomial en los parámetros.</li>
+<li><b>Modelo sin el nodo intermedio:</b> con e → c directo no podés imponer "a lo sumo uno por grupo".</li>
+<li><b>No invocar integralidad</b> al interpretar el flujo como asignación: sin flujo entero, "flujo 1 en (w, c)" no significa nada.</li>
+<li><b>En la prueba de jul-2025</b> el corrector pide cinco cosas: identificar el corte, probar que es corte, salientes saturadas, entrantes vacías, concluir con (7.6) y (7.8).</li>
+</ul>
+
+<h3>Ejercicios de exámenes anteriores (2018–2023)</h3>
+<p>Antes de 2024 el flujo fue casi siempre el mismo ejercicio: modelar asignaciones con cupos.</p>
+<div class="ex off" data-id="of1"><div class="head"><b>Actividades en días</b><span class="lvl">Jul-2021 · 35 pts</span></div><p>k actividades, la i dura d_i días y debe hacerse entre s_i y f_i (no necesariamente seguidos); cada día se trabaja en una sola. ¿Se puede? Dar la asignación. O(kn²).</p><details><summary>Ver solución oficial</summary><div class="sol"><p>s → actividad i con capacidad d_i; i → día j con capacidad 1 si s_i ≤ j ≤ f_i; día j → t con capacidad 1. Factible ⇔ flujo máximo = Σ d_i; los días de i son las aristas (i, j) con flujo 1. |E| = O(kn) y el corte (V − {t}, {t}) vale n ⇒ FF O(kn²).</p></div></details></div>
+<div class="ex off" data-id="of2"><div class="head"><b>Enfermeros por turno y departamento</b><span class="lvl">Dic-2021 · 30 pts</span></div><p>Turnos T_i con E_i enfermeros, departamentos D_j con cupo R_j, y como mucho M_ij del turno i en el departamento j. Maximizar asignados. Además: definir grafo residual.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>s → T_i cap E_i; T_i → D_j cap M_ij; D_j → t cap R_j. Flujo máximo con FF; f(T_i, D_j) es la cantidad asignada. Residual: mismos nodos; por e = (u, v) arista hacia adelante con c_e − f(e) si f(e) &lt; c_e y hacia atrás (v, u) con f(e) si f(e) &gt; 0.</p></div></details></div>
+<div class="ex off" data-id="of3"><div class="head"><b>Reservas de sangre</b><span class="lvl">Feb-2023 · 32 pts</span></div><p>Oferta s_O, s_A, s_B, s_AB y demanda d_O, ...; A recibe A u O, B recibe B u O, O solo O, AB cualquiera. Con oferta (50, 36, 11, 8) y demanda (45, 42, 10, 3), mostrar con un corte que no alcanza.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>s → oferta X cap s_X; oferta X → demanda Y cap ∞ si Y puede recibir X; demanda Y → t cap d_Y. Alcanza ⇔ el flujo máximo satura todas las aristas hacia t. Corte A = {s, oferta B, oferta AB, demanda B, demanda AB}: cruzan s→O 50, s→A 36, B→t 10, AB→t 3 = 99 &lt; 100.</p></div></details></div>
+<div class="ex off" data-id="of4"><div class="head"><b>Corte mínimo desde el residual</b><span class="lvl">Dic-2018 · 15 pts</span></div><p>Dado el flujo máximo de FF y su G_f, obtener un corte mínimo en O(m).</p><details><summary>Ver solución oficial</summary><div class="sol"><p>BFS o DFS desde s en G_f: A* = alcanzables, B* = el resto. Es (7.11) del libro; la prueba es la de jul-2025.</p></div></details></div>
+
+<h3>Práctica propia</h3>
+<div class="ex" data-id="fl1"><div class="head"><b>1. Ejecutar FF y dar el corte</b><span class="lvl">Ejecución</span></div>
+<p>s→a 3, s→b 2, a→b 1, a→t 2, b→t 3. Ejecutá Ford-Fulkerson y obtené un corte mínimo desde el residual final.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>s→a→t: 2. s→b→t: 2. s→a→b→t: 1 (s→a residual 1, a→b 1, b→t residual 1). Flujo 5. En G_f final, s→a y s→b están saturadas: A* = {s}, corte de capacidad 3 + 2 = 5 = ν(f).</p></div></details></div>
+
+<div class="ex" data-id="fl2"><div class="head"><b>2. Verdadero o falso</b><span class="lvl">Contraejemplo</span></div>
+<p>(a) Multiplicar todas las capacidades por λ &gt; 0 preserva los cortes mínimos. (b) Si f es máximo, toda arista saturada pertenece a algún corte mínimo.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>(a) V: todo corte se multiplica por λ, el orden se preserva. (b) F: s→a 2, s→b 1, a→b 1, a→t 1, b→t 1. Flujo máximo 2 (corte {s,a,b} | {t}). El flujo s→a 2, a→t 1, a→b 1, b→t 1 satura a→b, pero los únicos cortes de capacidad 2 son ({s,a,b}, {t}) y no contienen a→b: ({s,a}, {b,t}) vale 3.</p></div></details></div>
+
+<div class="ex" data-id="fl3"><div class="head"><b>3. Tutores</b><span class="lvl">Modelado + tiempo</span></div>
+<p>n alumnos, cada uno con una lista de tutores aceptables; el tutor j acepta a lo sumo k_j alumnos. Maximizá la cantidad de alumnos asignados (uno por alumno). Probá tiempo polinomial.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>s→alumno cap 1; alumno→tutor aceptable cap 1; tutor j→t cap k_j. FF; por integralidad hay flujo máximo entero, y cada alumno con flujo 1 se asigna al tutor por el que pasa. El corte ({s}, resto) tiene capacidad n ⇒ a lo sumo n iteraciones de O(m) ⇒ O(nm). Correspondencia: cada asignación válida es un flujo entero del mismo valor y viceversa (conservación en alumno ⇒ a lo sumo un tutor; capacidad en tutor→t ⇒ cupo).</p></div></details></div>
+
+<div class="ex" data-id="fl4"><div class="head"><b>4. Demostrá (7.8)</b><span class="lvl">Teoría</span></div>
+<p>Para todo flujo f y corte (A, B), ν(f) ≤ c(A, B). Podés usar (7.6).</p>
+<details><summary>Ver solución</summary><div class="sol"><p>ν(f) = f_out(A) − f_in(A) ≤ f_out(A) = Σ_{e sale de A} f(e) ≤ Σ_{e sale de A} c_e = c(A, B). La primera desigualdad por f ≥ 0, la segunda por la condición de capacidad.</p></div></details></div>
+
+<div class="ex" data-id="fl5"><div class="head"><b>5. Caminos disjuntos</b><span class="lvl">Algoritmo</span></div>
+<p>Dado un grafo dirigido, calculá la máxima cantidad de caminos s-t disjuntos en aristas. Tiempo y por qué es correcto.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Capacidad 1 en cada arista y flujo máximo. k caminos disjuntos dan un flujo de valor k. Un flujo entero de valor k se descompone en k caminos: seguí desde s aristas con flujo 1 hasta t, restá el camino y repetí (si aparece un ciclo, eliminalo). C ≤ n − 1 (grado de salida de s) ⇒ O(mn).</p></div></details></div>
+</section>
+
+<!-- ======================= NP ======================= -->
+<section class="tab" id="np" data-t="NP-completitud" hidden>
+<h2>NP y NP-completitud</h2>
+<div class="chips"><span class="chip hot">12 de 21 exámenes</span><span class="chip">349 de 2100 pts</span><span class="chip hot">Prioridad 1</span><span class="chip">Siempre: certificador + reducción</span></div>
+<p class="intro">El ejercicio tiene una estructura casi fija, y la reducción sale casi siempre de una de tres ideas: <b>agregar un relleno</b> a cada instancia (COMETA, NTI4SAT, Al menos k), <b>especializar</b> (Subgrafo isomorfo con A = K_k) o <b>traducir uno a uno</b> (cláusulas ↔ apuestas).</p>
+
+<h3>Teoría clave</h3>
+<div class="grid2">
+<div class="card"><h4>Definiciones</h4><ul>
+<li><b>Y ≤p X:</b> toda instancia de Y se resuelve con una cantidad polinomial de pasos más una cantidad polinomial de llamadas a una caja negra que resuelve X.</li>
+<li><b>Certificador eficiente B(s, t):</b> polinomial; s es SÍ ⇔ ∃ t con |t| ≤ p(|s|) y B(s, t) = SÍ.</li>
+<li><b>NP:</b> problemas con certificador eficiente. P ⊆ NP.</li>
+<li><b>NP-completo:</b> X ∈ NP y ∀Y ∈ NP, Y ≤p X.</li></ul></div>
+<div class="card"><h4>Cómo se demuestra</h4><ul>
+<li>X ∈ NP con un certificador.</li>
+<li>Z ≤p X para un Z NP-completo conocido. Por transitividad, todo Y ∈ NP cumple Y ≤p Z ≤p X.</li>
+<li><b>Dirección:</b> del conocido al nuevo. "Si pudiera resolver X, resolvería Z."</li></ul></div>
+<div class="card"><h4>Problemas de referencia</h4><ul>
+<li>SAT, 3-SAT</li><li>Independent Set, Vertex Cover, Clique</li><li>Set Cover, Set Packing</li><li>Ciclo y camino hamiltoniano, TSP</li><li>3-coloreo, Subset Sum, 3D-Matching</li></ul></div>
+<div class="card"><h4>Reducciones del libro</h4><ul>
+<li>IS ≤p VC: S es independiente ⇔ V − S es cubrimiento.</li>
+<li>VC ≤p Set Cover: universo = aristas, un conjunto por vértice.</li>
+<li>3-SAT ≤p IS: un triángulo por cláusula y aristas entre literales opuestos; k = cantidad de cláusulas.</li>
+<li>Clique en G ⇔ IS en el complemento.</li></ul></div>
+</div>
+
+<h3>Cómo lo preguntan</h3>
+<div class="scroll"><table><thead><tr><th>Patrón</th><th>Exámenes</th><th>Pts</th></tr></thead><tbody>
+<tr><td>NP-completo con relleno: agregar estructura a cada instancia del conocido</td><td class="n">dic-23, jul-25, jul-26</td><td class="n">35, 40, 25</td></tr>
+<tr><td>NP-completo por especialización (el nuevo generaliza Clique)</td><td class="n">jul-24</td><td class="n">35</td></tr>
+<tr><td>Reducción "renombrada": el problema nuevo es VC, IS, Clique o SAT con otro nombre</td><td class="n">feb-20, feb-21, jul-21, feb-22, dic-22</td><td class="n">30 a 35</td></tr>
+<tr><td>Definir certificador eficiente, NP y NP-completo</td><td class="n">feb-19</td><td class="n">25</td></tr>
+<tr><td>Preguntas cortas: certificado de SAT, definición de NP-completo, definición de Vertex Cover</td><td class="n">dic-25, feb-26, jul-26</td><td class="n">~5 a 7 c/u</td></tr>
+</tbody></table></div>
+
+<h3>Soluciones de examen</h3>
+<div class="worked"><div class="src">Jul-2026, ejercicio 3 (25 pts)</div>
+<p class="q">NTI4SAT: 4 literales sobre variables distintas por cláusula; cada cláusula necesita un literal verdadero y uno falso. Asumiendo NP, probar NP-completo desde 3SAT.</p>
+<p><b>Transformación:</b> agregar una variable nueva s a cada cláusula: (a ∨ b ∨ c) ↦ (a ∨ b ∨ c ∨ s). Lineal.</p>
+<p><b>3SAT SÍ ⇒ NTI SÍ:</b> extendé la asignación con s = false: cada cláusula tiene un verdadero (de 3SAT) y un falso (s).</p>
+<p><b>NTI SÍ ⇒ 3SAT SÍ:</b> si una asignación satisface NTI, su opuesta también. Entre las dos hay una con s = false; en ella cada cláusula tiene un verdadero entre a, b, c. Restringida, satisface 3SAT.</p></div>
+
+<div class="worked"><div class="src">Dic-2023, ejercicio 3 (35 pts)</div>
+<p class="q">COMETA: ¿G tiene un subgrafo de 2d vértices formado por un clique de d más un camino simple de d pegado a un vértice del clique? Desde CLIQUE₃ (k ≥ 3).</p>
+<p><b>NP:</b> t = lista de 2d vértices. Verificar distintos, cada par de los primeros d adyacente, y (t_{i−1}, t_i) arista para i = d+1..2d. O(d²) con matriz.</p>
+<p><b>Reducción:</b> si k &gt; n, responder NO. Si no, d = k y G' = G más, <b>por cada vértice</b>, un camino propio de d vértices colgado de él. n(k+1) vértices.</p>
+<p><b>SÍ ⇒ SÍ:</b> el clique de k más el camino de cualquiera de sus vértices. <b>Contrarrecíproco:</b> si G' tiene cometa, su clique (d ≥ 3) no puede usar vértices de los caminos (tienen grado ≤ 2 con vecinos no adyacentes), así que es un clique de G.</p>
+<div class="box">La reducción con <b>un solo</b> camino conectado a todos los vértices no sirve: un clique de d − 1 más el extremo del camino forma un clique de d que no existía en G.</div></div>
+
+<div class="worked"><div class="src">Jul-2025, ejercicio 3 (40 pts)</div>
+<p class="q">Al menos k: n eventos ganar o perder, k + 1 apostadores. ¿Hay resultados con los que al menos k aciertan algo? Se da el verificador.</p>
+<p><b>NP:</b> el verificador dado <b>es</b> el certificador; el certificado son los resultados (tamaño ≤ cantidad de apuestas).</p>
+<p><b>SAT ≤p Al menos k:</b> variable x_i ↦ evento i; cláusula C_h ↦ apuesta A_h (x_i ↦ G_i, x̄_j ↦ P_j); más dos apuestas (G_n) y (P_n); k = k' + 1. Exactamente una de las dos extra acierta, así que tener k exitosas obliga a que acierten las k' que vienen de cláusulas. x_i = 1 ⇔ gana el evento i ⇒ cláusula satisfecha ⇔ apuesta exitosa.</p>
+<div class="box">Sin las dos apuestas extra, una instancia NO de SAT con k' − 1 cláusulas satisfacibles se volvería SÍ.</div></div>
+
+<div class="worked"><div class="src">Jul-2024, ejercicio 3 (35 pts)</div>
+<p class="q">Subgrafo isomorfo: ¿existe un subgrafo B de G isomorfo a A?</p>
+<p><b>NP:</b> certificado = lista de pares (a, v), la biyección. Verificar largo |V_A|, a sin repetir, v sin repetir, y que M_A[a,a'] = M_G[f(a), f(a')] para todo par. O(|V_A|²) búsquedas.</p>
+<p><b>Clique ≤p:</b> construir K_k (O(k²), con k ≤ |V|) y preguntar si G tiene un subgrafo isomorfo a K_k. Eso es exactamente un clique de tamaño k.</p></div>
+
+<h3>Errores que bajan puntos</h3>
+<ul class="pits">
+<li><b>Reducir al revés:</b> X ≤p Z no prueba nada sobre la dificultad de X.</li>
+<li><b>Probar una sola dirección</b> de la equivalencia. NO ⇒ NO se hace por contrarrecíproco: "si f(s) es SÍ, entonces s es SÍ".</li>
+<li><b>Certificador incompleto:</b> faltan el tamaño polinomial de t o la dirección "si B acepta, s es SÍ".</li>
+<li><b>Relleno que crea soluciones falsas:</b> COMETA con un solo camino, Al menos k sin las dos apuestas.</li>
+<li><b>Instancia inválida:</b> en NTI4SAT, agregar el literal opuesto (x̄_j junto a x_j) viola "variables distintas" y además hace SÍ a toda instancia.</li>
+<li><b>Ignorar casos borde</b> como k &gt; n (COMETA los resolvía respondiendo NO directamente).</li>
+</ul>
+
+<h3>Ejercicios de exámenes anteriores (2018–2023)</h3>
+<p>Antes de 2023 casi todas las reducciones eran renombrar un problema conocido. Si el enunciado te suena a "elegir k cosas que cubren" o "k cosas sin conflicto", probá VC, IS o Clique.</p>
+<div class="ex off" data-id="on1"><div class="head"><b>Conjunto golpeador</b><span class="lvl">Feb-2020 · 35 pts</span></div><p>¿Existe S ⊆ A con |S| ≤ k que toca a cada B_i? Probar VC ≤p PCG.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>A = V, un B_i = {u, v} por cada arista, k' = k. S cubre todas las aristas ⇔ toca cada B_i. Transformación O(n + m). Con PCG ∈ NP y VC NP-completo, PCG es NP-completo por transitividad.</p></div></details></div>
+<div class="ex off" data-id="on2"><div class="head"><b>Red social: k personas todas amigas</b><span class="lvl">Feb-2021 · 35 pts</span></div><p>Probar IS ≤p RED-SOCIAL y que es NP-completo.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>Es Clique. P = V, amigos de v_i = vértices <b>no</b> adyacentes a v_i (el complemento; es simétrico), k' = k. S independiente en G ⇔ todos amigos en R. Certificador: arreglo de n bits; chequear |C| ≥ k y que todo par sea amigo, O(n³).</p></div></details></div>
+<div class="ex off" data-id="on3"><div class="head"><b>Tests que cubren todas las líneas</b><span class="lvl">Jul-2021 · 30 pts</span></div><p>¿Hay a lo sumo k tests que ejecutan cada línea al menos una vez? Probar VC ≤p TEST.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>Líneas = aristas, tests = vértices, L_i = aristas incidentes a v_i, k' = k. k tests cubren todas las líneas ⇔ esos k vértices cubren todas las aristas. Es Set Cover con otro nombre.</p></div></details></div>
+<div class="ex off" data-id="on4"><div class="head"><b>FALSABLE</b><span class="lvl">Feb-2022 · 30 pts</span></div><p>F es una disyunción de conjunciones de literales. ¿Hay una asignación que hace F falsa? Probar NP-completo.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>NP: con la asignación, verificar que cada conjunción tiene un literal falso. SAT ≤p FALSABLE: negar la fórmula, que por De Morgan pasa a ser disyunción de conjunciones de literales negados. F falsa con una asignación ⇔ cada conjunción tiene un literal falso ⇔ cada cláusula original tiene un literal verdadero con la misma asignación.</p></div></details></div>
+<div class="ex off" data-id="on5"><div class="head"><b>Relación a función</b><span class="lvl">Dic-2022 · 35 pts</span></div><p>Dada R ⊆ X × Y y k, ¿hay al menos k elementos de Y tales que cada x se relaciona con a lo sumo uno de ellos? Desde Independent Set.</p><details><summary>Ver solución oficial</summary><div class="sol"><p>Y = vértices, X = aristas, y por cada arista e = (u, w) se agregan (e, u) y (e, w); k' = k. Un subconjunto de Y "funcional" no puede tener los dos extremos de una arista ⇔ es independiente. Certificador: |Y| bits, contar ≥ k y revisar cada columna.</p></div></details></div>
+
+<h3>Práctica propia</h3>
+<div class="ex" data-id="np1"><div class="head"><b>1. Independent Set ≤p Vertex Cover</b><span class="lvl">Reducción clásica</span></div>
+<p>Demostralo completo.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>(G, k) de IS ↦ (G, n − k) de VC. S es independiente ⇔ V − S es cubrimiento: si S es independiente, ninguna arista tiene ambos extremos en S, así que toda arista toca V − S; si V − S cubre, ninguna arista tiene ambos extremos en S. Entonces hay IS de tamaño ≥ k ⇔ hay VC de tamaño ≤ n − k. Transformación O(1) (más copiar G).</p></div></details></div>
+
+<div class="ex" data-id="np2"><div class="head"><b>2. 4-SAT es NP-completo</b><span class="lvl">Relleno</span></div>
+<p>4-SAT: cada cláusula tiene exactamente 4 literales sobre variables distintas. Desde 3-SAT.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>NP: el certificado es la asignación; se evalúa cada cláusula. Reducción: por cada cláusula (a ∨ b ∨ c), una variable nueva y_h y dos cláusulas (a ∨ b ∨ c ∨ y_h) ∧ (a ∨ b ∨ c ∨ ȳ_h). Las dos se satisfacen ⇔ a ∨ b ∨ c es verdadera (si a, b, c son falsas, una de las dos falla para cualquier y_h). Entonces satisfacible ⇔ satisfacible. Tamaño lineal.</p></div></details></div>
+
+<div class="ex" data-id="np3"><div class="head"><b>3. Clique a la mitad</b><span class="lvl">Relleno</span></div>
+<p>HALF-CLIQUE: ¿G con n vértices (n par) tiene un clique de n/2 vértices? Probá NP-completo desde Clique.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>Dado (G, k): si k = n/2, G' = G. Si k &lt; n/2, agregá n − 2k vértices nuevos adyacentes entre sí y a todos: N = 2n − 2k, N/2 = n − k = k + (n − 2k). Si k &gt; n/2, agregá 2k − n vértices aislados: N = 2k, N/2 = k. (⇒) clique de k más los universales. (⇐) caso universal: un clique de n − k en G' tiene a lo sumo n − 2k nuevos, así que al menos k de G. Caso aislados: los aislados no entran en cliques de tamaño ≥ 2, así que el clique está en G. Es el mismo truco que COMETA.</p></div></details></div>
+
+<div class="ex" data-id="np4"><div class="head"><b>4. Certificador de Set Cover</b><span class="lvl">NP</span></div>
+<p>Set Cover: universo U, conjuntos S₁..S_m, entero k. ¿Hay ≤ k conjuntos cuya unión es U? Escribí y justificá el certificador.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>t = lista de índices. B: verificar que |t| ≤ k, índices válidos y distintos; marcar los elementos de los S_i elegidos y chequear que todos los de U quedan marcados. Tamaño de t ≤ m. Tiempo O(Σ|S_i| + |U|). Si la instancia es SÍ, la lista de la solución hace aceptar a B; si B acepta, esos conjuntos son una solución.</p></div></details></div>
+
+<div class="ex" data-id="np5"><div class="head"><b>5. Clique ≤p Independent Set</b><span class="lvl">Rápido</span></div>
+<p>Dá la transformación y la equivalencia.</p>
+<details><summary>Ver solución</summary><div class="sol"><p>(G, k) ↦ (Ḡ, k), con Ḡ el complemento (O(n²) con matriz). S es clique en G ⇔ entre todo par de S hay arista en G ⇔ no hay ninguna en Ḡ ⇔ S es independiente en Ḡ.</p></div></details></div>
+</section>
+
+</div></main>
+
+<script>
+{
+const ex=["Dic 18","Feb 19","Jul 19","Dic 19","Feb 20","Feb 21","Jul 21","Dic 21","Feb 22","Dic 22","Feb 23","Jul 23","Dic 23","Feb 24","Jul 24","Dic 24","Feb 25","Jul 25","Dic 25","Feb 26","Jul 26"];
+const ch=[
+["emparejamiento","Emparejamiento",[15,0,0,0,0,30,0,30,0,0,32,0,0,0,35,0,0,0,7,0,7]],
+["analisis","Análisis",[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0]],
+["grafos","Grafos",[35,0,40,35,30,35,0,40,0,35,0,0,30,0,30,50,0,30,67,5,42]],
+["greedy","Greedy",[0,0,60,30,0,0,0,0,0,0,0,35,0,32,0,0,50,0,7,40,7]],
+["dyc","Divide y conquistar",[0,35,0,0,0,0,0,0,35,30,0,0,0,0,0,0,50,0,0,0,6]],
+["pd","Prog. dinámica",[35,40,0,35,35,0,35,0,35,0,36,35,35,33,0,50,0,0,0,40,7]],
+["flujo","Flujo",[15,0,0,0,0,0,35,30,0,0,32,30,0,35,0,0,0,30,6,5,0]],
+["np","NP-completitud",[0,25,0,0,35,35,30,0,30,35,0,0,35,0,35,0,0,40,13,5,31]]];
+const mx=document.getElementById("mx");
+let h='<div></div>'+ex.map((e,i)=>`<div class="h${i==11?' sep':''}">${e.replace(" ","<br>")}</div>`).join("")+'<div class="h" style="text-align:right">veces · pts</div>';
+for(const [id,name,v] of ch){
+ const tot=v.reduce((a,b)=>a+b,0),n=v.filter(x=>x>0).length;
+ h+=`<button class="r" data-go="${id}">${name}</button>`;
+ h+=v.map((x,i)=>{const p=x?Math.round(18+x*1.25):0;const fg=x>=35?"var(--bg)":"var(--ink)";return `<div class="c${i==11?' sep':''}" style="background:${x?`color-mix(in srgb,var(--blue) ${Math.min(p,100)}%,var(--bg))`:"var(--code)"};color:${fg}">${x||""}</div>`}).join("");
+ h+=`<div class="t">${n}/21<small>${tot} pts</small></div>`;
+}
+mx.innerHTML=h;
+const pr=[...ch].map(([id,n,v])=>[id,n,v.reduce((a,b)=>a+b,0),v.filter(x=>x>0).length]).sort((a,b)=>b[2]-a[2]);
+const mxp=pr[0][2];
+document.getElementById("prio").innerHTML=pr.map(([id,n,t,c])=>`<div><span>${n}</span><span class="bar" style="width:${Math.max(2,t/mxp*100)}%"></span><span class="v">${c}/21 · ${t}</span></div>`).join("");
+const fl=[
+["Definí flujo s-t.","Función f: E → ℝ≥0 con capacidad (0 ≤ f(e) ≤ c_e) y conservación (entra = sale en todo v ≠ s, t).","Dic-25"],
+["Definí NP-completo y cómo lo usás.","X ∈ NP y ∀Y ∈ NP, Y ≤p X. Se prueba con un certificador eficiente más Z ≤p X para un Z NP-completo; por transitividad.","Dic-25"],
+["Certificado de SAT y cómo lo usa el certificador.","Una asignación de valores a las variables. El certificador evalúa cada cláusula con esa asignación y verifica que todas se satisfacen.","Dic-25 y Jul-26"],
+["GS: ¿puede ser que ningún m proponga a todas?","Sí: m1: (w1, w2), m2: (w2, w1).","Dic-25 y Jul-26"],
+["Definí grafo bipartito.","Existen A, B con A ∪ B = V, A ∩ B = ∅ y cada arista con un extremo en A y otro en B.","Feb-26"],
+["¿Qué vértice agrega Dijkstra en la próxima iteración?","Entre las aristas (u, v) con u ∈ S, v ∉ S, el v que minimiza d_u + c(u,v).","Feb-26"],
+["Cota de Ford-Fulkerson con capacidades enteras.","O(mC): m acota construir el residual y buscar un camino; C (capacidad de algún corte, por ejemplo de {s}) acota las iteraciones.","Feb-26"],
+["Definí Vertex Cover.","Dados G y k, ¿existe un conjunto de a lo sumo k vértices tal que toda arista incide en alguno?","Feb-26"],
+["Definí la tardanza de una planificación.","f_i = s_i + t_i; l_i = máx(f_i − d_i, 0); L = máx_i l_i.","Jul-26"],
+["Recurrencia de D&C con q subproblemas de n/2.","T(n) ≤ c si n ≤ 2; T(n) ≤ qT(n/2) + cn si no. q = 1: O(n). q = 2: O(n log n).","Jul-26"],
+["Todo DAG tiene un nodo sin entrantes.","Si no, recorro entrantes hacia atrás indefinidamente; por finitud se repite un nodo y hay un ciclo.","Jul-26"],
+["Ejecutá Prim o la tabla de Bellman-Ford.","Escribí las candidatas de cada paso (Prim) o la tabla fila por fila (BF), hasta i = n − 1.","Dic-25 y Feb-26"]];
+document.getElementById("flash").innerHTML=fl.map(([q,a,f])=>`<div class="flash"><div class="from">${f}</div><b>${q}</b><details><summary>Respuesta</summary>${a}</details></div>`).join("");
+const secs=[...document.querySelectorAll(".tab")];
+const tabs=document.getElementById("tabs");
+let done={};try{done=JSON.parse(localStorage.getItem("p3done")||"{}")}catch(e){}
+tabs.innerHTML=secs.map(s=>`<button role="tab" data-go="${s.id}" aria-selected="false">${s.dataset.t}</button>`).join("");
+function show(id,scroll){
+ if(!secs.some(s=>s.id===id))id="estrategia";
+ secs.forEach(s=>s.hidden=s.id!==id);
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===id));
+ const b=tabs.querySelector(`[data-go="${id}"]`);if(b)tabs.scrollLeft=Math.max(0,b.offsetLeft-tabs.offsetLeft-24);
+ if(scroll)document.querySelector("nav").scrollIntoView({behavior:"smooth"});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const id=b.dataset.go;if(location.hash!=="#"+id)history.pushState(null,"","#"+id);show(id,b.classList.contains("r"))});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+addEventListener("popstate",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"estrategia");
+function progress(){secs.forEach(s=>{const ids=[...s.querySelectorAll(".ex")];if(!ids.length)return;let p=s.querySelector(".prog");if(!p){p=document.createElement("p");p.className="prog";s.querySelector(".chips").after(p)}const k=ids.filter(x=>done[x.dataset.id]).length;p.textContent=`Práctica resuelta: ${k} de ${ids.length}`})}
+document.querySelectorAll(".ex").forEach(x=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox"> Lo resolví';const i=l.querySelector("input");i.checked=!!done[x.dataset.id];i.addEventListener("change",()=>{done[x.dataset.id]=i.checked;try{localStorage.setItem("p3done",JSON.stringify(done))}catch(e){}progress()});x.appendChild(l)});
+progress();
+}
+</script>
+
+</body>
+</html>
